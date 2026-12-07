@@ -330,7 +330,7 @@ void main() {
 
     // Verify upgrade card in Profile tab when not premium
     expect(find.text('BPT 121 Vollversion freischalten 🔓'), findsOneWidget);
-    expect(find.text('500 aktuelle Fragen (2026) · CHF 15.00 (Einmalig)'), findsOneWidget);
+    expect(find.text('500 aktuelle Fragen (2027) · CHF 15.00 (Einmalig)'), findsOneWidget);
 
     expect(find.text('Bald verfügbar (Update)'), findsNothing);
     await tester.ensureVisible(find.text('Français'));
@@ -365,9 +365,9 @@ void main() {
     expect(find.text('Prüfung starten'), findsOneWidget);
     // Disclaimer card was removed from Home tab body
     expect(find.text('Offizieller Prüfungsstandard ASA / ARV 2'), findsNothing);
-    expect(find.text('Aktueller Fragenkatalog 2026: 30 / 500 Fragen verfügbar'), findsOneWidget);
-    expect(find.text('2026 · NEU: Offizieller ASA-Fragenkatalog'), findsOneWidget);
-    expect(find.text('STAND: 2026 · NEUE PRÜFUNGSFRAGEN'), findsOneWidget);
+    expect(find.text('Aktueller Fragenkatalog 2027: 30 / 500 Fragen verfügbar'), findsOneWidget);
+    expect(find.text('2027 · NEU: BPT 121 Fragenkatalog'), findsOneWidget);
+    expect(find.text('STAND: 2027 · NEUE PRÜFUNGSFRAGEN'), findsOneWidget);
   });
 
   testWidgets('Exam screen displays exactly 3 options (A, B, C)',
@@ -1128,7 +1128,7 @@ void main() {
 
     // Result view displays upgrade CTA
     expect(find.text('Prüfungsreife garantieren'), findsOneWidget);
-    final upgradeBtnFinder = find.text('Alle 500 Prüfungsfragen (2026) freischalten 🔓 (CHF 15.00)');
+    final upgradeBtnFinder = find.text('Alle 500 Prüfungsfragen (2027) freischalten 🔓 (CHF 15.00)');
     expect(upgradeBtnFinder, findsOneWidget);
 
     // Tap upgrade CTA opens paywall bottom sheet

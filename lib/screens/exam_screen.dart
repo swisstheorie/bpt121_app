@@ -1750,6 +1750,15 @@ class _ExamScreenState extends State<ExamScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
+                                ui.campaignTitle,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: colors.accentGold,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
                                 ui.guaranteeTitle,
                                 style: TextStyle(
                                   fontSize: 14,

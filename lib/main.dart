@@ -775,6 +775,15 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
+                          ui.campaignTitle,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: colors.accentGold,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
                           ui.unlockFullTitle.replaceAll(" 🔓", ""),
                           style: TextStyle(
                             fontSize: 18,
@@ -1452,7 +1461,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 2026 Gold/Red Official ASA Pill Badge
+          // 2027 BPT 121 Pill Badge
           Row(
             children: [
               Container(
@@ -1474,6 +1483,15 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 5),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(ui.campaignTitle,
+                            style: TextStyle(fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: colors.accentGold)),
                     Text(
                       ui.freemiumPill,
                       style: TextStyle(
@@ -1481,6 +1499,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.4,
                         color: colors.accentGold,
+                      ),
+                    ),
+                        ],
                       ),
                     ),
                   ],
@@ -1751,7 +1772,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                             ),
                           ),
                           child: const Text(
-                            'ARV 2 • ASA 2026',
+                            'ARV 2 • BPT 121',
                             style: TextStyle(
                               fontSize: 9.5,
                               fontWeight: FontWeight.bold,
@@ -3162,7 +3183,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         ),
         content: Text(
           _isPremium
-              ? 'Ihre BPT 121 Vollversion (CHF 15.00) ist aktiv. Alle 500 Originalfragen und Funktionen stehen unbegrenzt zur Verfügung.'
+              ? 'Ihre BPT 121 Vollversion (CHF 15.00) ist aktiv. Alle 500 Übungsfragen und Funktionen stehen unbegrenzt zur Verfügung.'
               : 'Es wurden keine früheren Einkäufe für Ihr Konto gefunden. Sie können alle 500 Fragen jederzeit für CHF 15.00 (Einmalkauf) freischalten.',
           style: TextStyle(
             fontSize: 13.5,
@@ -3436,6 +3457,15 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
+                              ui.campaignTitle,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: colors.accentGold,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
                               ui.unlockFullTitle,
                               style: TextStyle(
                                 fontSize: 15,
@@ -3502,7 +3532,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Vollversion aktiv · Alle 500 Fragen freigeschaltet ✨',
+                          ui.premiumActiveTitle,
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
@@ -3511,7 +3541,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Lebenslanger Zugriff auf den offiziellen Fragenkatalog 2026.',
+                          ui.premiumActiveSubtitle,
                           style: TextStyle(
                             fontSize: 11.5,
                             color: colors.secondaryText,

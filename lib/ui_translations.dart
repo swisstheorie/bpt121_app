@@ -1,3 +1,5 @@
+import 'premium_campaign.dart';
+
 class UiTranslations {
   final String navHome;
   final String navLearn;
@@ -285,11 +287,11 @@ class UiTranslations {
     navLearn: 'Lernen',
     navStats: 'Statistik',
     navProfile: 'Profil',
-    standHeader: 'STAND: 2026 · NEUE PRÜFUNGSFRAGEN',
+    standHeader: 'STAND: 2027 · NEUE PRÜFUNGSFRAGEN',
     welcomeTitle: 'Dein Weg zur Prüfungsreife',
-    freemiumPill: '2026 · NEU: Offizieller ASA-Fragenkatalog',
-    freemiumTitle: 'Aktueller Fragenkatalog 2026: 30 / 500 Fragen verfügbar',
-    freemiumSub: 'Lernen Sie nach den neuesten Schweizer ARV 2-Richtlinien 2026. Schalten Sie alle 500 Originalfragen für nur CHF 15.00 frei.',
+    freemiumPill: '2027 · NEU: BPT 121 Fragenkatalog',
+    freemiumTitle: 'Aktueller Fragenkatalog 2027: 30 / 500 Fragen verfügbar',
+    freemiumSub: 'Bereiten Sie sich mit dem Fragenkatalog 2027 auf die BPT 121 Prüfung vor. Schalten Sie alle 500 Übungsfragen für nur CHF 15.00 frei.',
     freemiumBtn: 'Alle 500 Fragen freischalten (CHF 15.00) 🔓',
     simulationTag: 'SIMULATION',
     officialExam: 'Offizielle Prüfung',
@@ -341,7 +343,7 @@ class UiTranslations {
     proVersion: 'PRO / Vollversion ✨',
     freeVersion: 'Kostenlos',
     unlockFullTitle: 'BPT 121 Vollversion freischalten 🔓',
-    unlockFullSub: '500 aktuelle Fragen (2026) · CHF 15.00 (Einmalig)',
+    unlockFullSub: '500 aktuelle Fragen (2027) · CHF 15.00 (Einmalig)',
     unlockFullBtn: 'Jetzt freischalten (CHF 15.00)',
     learningStatusSection: 'Lernstand & Wiederholung',
     noMistakesRecorded: 'Keine Fehler erfasst',
@@ -369,11 +371,14 @@ class UiTranslations {
     resetProgress: 'Lernstand zurücksetzen',
     paywallPriceSub: 'CHF 15.00 (Einmalig · Lebenslanger Zugriff)',
     paywallFeature1Title: 'Alle 500 ARV 2 Prüfungsfragen',
-    paywallFeature1Sub: 'Kompletter Fragenpool nach Schweizer asa Standard ohne Sperren.',
+    paywallFeature1Sub:
+        'Kompletter Fragenpool nach Schweizer asa Standard ohne Sperren.',
     paywallFeature2Title: 'Dynamische Prüfungssimulation',
-    paywallFeature2Sub: 'Unbegrenzte Zufallsprüfungen mit realem 45–Minuten-Timer.',
+    paywallFeature2Sub:
+        'Unbegrenzte Zufallsprüfungen mit realem 45–Minuten-Timer.',
     paywallFeature3Title: '100% Offline & Werbefrei',
-    paywallFeature3Sub: 'Einmaliger Kauf – kein Abo, keine Registrierung, keine Werbung.',
+    paywallFeature3Sub:
+        'Einmaliger Kauf – kein Abo, keine Registrierung, keine Werbung.',
     paywallLater: 'Später',
     examScreenTitle: 'BPT 121 Vollprüfung',
     questionWord: 'Frage',
@@ -396,12 +401,14 @@ class UiTranslations {
     disclaimerP2: 'Die Vereinigung der Strassenverkehrsämter (asa) sowie die kantonalen Behörden veröffentlichen die amtlichen Original-Prüfungsfragen grundsätzlich nicht.',
     disclaimerP3: 'Unser Fragenkatalog (500 Fragen) wurde präzise auf Basis der gesetzlichen Verordnung (ARV 2, SR 822.222) und der offiziellen asa-Prüfungsrichtlinien verfasst. Er deckt alle prüfungsrelevanten Themenbereiche und Fragetypen vollständig und realitätsgetreu ab.',
     btnUnderstandContinue: 'Verstanden & Fortfahren',
-    resultPassSub: 'Herzlichen Glückwunsch! Sie haben die Bestehensgrenze erreicht.',
+    resultPassSub:
+        'Herzlichen Glückwunsch! Sie haben die Bestehensgrenze erreicht.',
     resultFailSub: 'Für das offizielle Bestehen sind mindestens 27 von 30 richtigen Antworten (%90) erforderlich (maximal 3 Fehler).',
     statOpen: 'Offen',
     guaranteeTitle: 'Prüfungsreife garantieren',
-    guaranteeSub: 'Alle 500 Originalfragen (2026) nach Schweizer ARV 2 freischalten.',
-    guaranteeBtn: 'Alle 500 Prüfungsfragen (2026) freischalten 🔓 (CHF 15.00)',
+    guaranteeSub:
+        'Alle 500 Übungsfragen (2027) nach Schweizer ARV 2 freischalten.',
+    guaranteeBtn: 'Alle 500 Prüfungsfragen (2027) freischalten 🔓 (CHF 15.00)',
     btnReviewAnswers: 'Antworten & Erklärungen prüfen',
     btnRepeatExam: 'Prüfung wiederholen',
     btnBackToMenu: 'Zurück zum Hauptmenü',
@@ -414,11 +421,12 @@ class UiTranslations {
     navLearn: 'Apprendre',
     navStats: 'Statistiques',
     navProfile: 'Profil',
-    standHeader: 'ÉTAT : 2026 · NOUVELLES QUESTIONS D\'EXAMEN',
+    standHeader: 'ÉTAT : 2027 · NOUVELLES QUESTIONS D\'EXAMEN',
     welcomeTitle: 'Votre chemin vers la réussite à l\'examen',
-    freemiumPill: '2026 · NOUVEAU : Catalogue officiel ASA',
-    freemiumTitle: 'Catalogue de questions 2026 : 30 / 500 questions disponibles',
-    freemiumSub: 'Apprenez selon les directives suisses OTR 2 (2026). Débloquez les 500 questions originales pour seulement CHF 15.00.',
+    freemiumPill: '2027 · NOUVEAU : Catalogue BPT 121',
+    freemiumTitle:
+        'Catalogue de questions 2027 : 30 / 500 questions disponibles',
+    freemiumSub: 'Préparez votre examen BPT 121 avec le catalogue 2027. Débloquez les 500 questions d’entraînement pour seulement CHF 15.00.',
     freemiumBtn: 'Débloquer les 500 questions (CHF 15.00) 🔓',
     simulationTag: 'SIMULATION',
     officialExam: 'Examen officiel',
@@ -470,7 +478,7 @@ class UiTranslations {
     proVersion: 'PRO / Version complète ✨',
     freeVersion: 'Gratuit',
     unlockFullTitle: 'Débloquer la version complète BPT 121 🔓',
-    unlockFullSub: '500 questions actuelles (2026) · CHF 15.00 (Unique)',
+    unlockFullSub: '500 questions actuelles (2027) · CHF 15.00 (Unique)',
     unlockFullBtn: 'Débloquer maintenant (CHF 15.00)',
     learningStatusSection: 'Progression & Répétition',
     noMistakesRecorded: 'Aucune erreur enregistrée',
@@ -500,7 +508,8 @@ class UiTranslations {
     paywallFeature1Title: 'Toutes les 500 questions OTR 2',
     paywallFeature1Sub: 'Ensemble complet des questions selon les normes suisses asa, sans restriction.',
     paywallFeature2Title: 'Simulation d\'examen dynamique',
-    paywallFeature2Sub: 'Examens aléatoires illimités avec un chronomètre réel de 45 minutes.',
+    paywallFeature2Sub:
+        'Examens aléatoires illimités avec un chronomètre réel de 45 minutes.',
     paywallFeature3Title: '100% Hors ligne et sans publicité',
     paywallFeature3Sub: 'Achat unique – pas d\'abonnement, pas d\'inscription, pas de publicité.',
     paywallLater: 'Plus tard',
@@ -529,8 +538,8 @@ class UiTranslations {
     resultFailSub: 'Pour réussir l\'examen officiel, au moins 27 réponses correctes sur 30 (90%) sont requises (3 fautes au maximum).',
     statOpen: 'Restantes',
     guaranteeTitle: 'Garantir la réussite',
-    guaranteeSub: 'Débloquez les 500 questions officielles (2026) selon l\'OTR 2 suisse.',
-    guaranteeBtn: 'Débloquer les 500 questions (2026) 🔓 (CHF 15.00)',
+    guaranteeSub: 'Débloquez les 500 questions d’entraînement (2027) selon l\'OTR 2 suisse.',
+    guaranteeBtn: 'Débloquer les 500 questions (2027) 🔓 (CHF 15.00)',
     btnReviewAnswers: 'Revoir les réponses & explications',
     btnRepeatExam: 'Recommencer l\'examen',
     btnBackToMenu: 'Retour au menu principal',
@@ -543,11 +552,11 @@ class UiTranslations {
     navLearn: 'Studio',
     navStats: 'Statistiche',
     navProfile: 'Profilo',
-    standHeader: 'STATO: 2026 · NUOVE DOMANDE D\'ESAME',
+    standHeader: 'STATO: 2027 · NUOVE DOMANDE D\'ESAME',
     welcomeTitle: 'Il tuo percorso verso la preparazione all\'esame',
-    freemiumPill: '2026 · NOVITÀ: Catalogo ufficiale ASA',
-    freemiumTitle: 'Catalogo domande 2026: 30 / 500 domande disponibili',
-    freemiumSub: 'Studia secondo le direttive svizzere OLR 2 (2026). Sblocca tutte le 500 domande originali per soli CHF 15.00.',
+    freemiumPill: '2027 · NOVITÀ: Catalogo BPT 121',
+    freemiumTitle: 'Catalogo domande 2027: 30 / 500 domande disponibili',
+    freemiumSub: 'Preparati all’esame BPT 121 con il catalogo 2027. Sblocca tutte le 500 domande di esercitazione per soli CHF 15.00.',
     freemiumBtn: 'Sblocca tutte le 500 domande (CHF 15.00) 🔓',
     simulationTag: 'SIMULAZIONE',
     officialExam: 'Esame ufficiale',
@@ -599,7 +608,7 @@ class UiTranslations {
     proVersion: 'PRO / Versione completa ✨',
     freeVersion: 'Gratuito',
     unlockFullTitle: 'Sblocca la versione completa BPT 121 🔓',
-    unlockFullSub: '500 domande attuali (2026) · CHF 15.00 (Una tantum)',
+    unlockFullSub: '500 domande attuali (2027) · CHF 15.00 (Una tantum)',
     unlockFullBtn: 'Sblocca ora (CHF 15.00)',
     learningStatusSection: 'Progresso & Ripasso',
     noMistakesRecorded: 'Nessun errore registrato',
@@ -629,7 +638,8 @@ class UiTranslations {
     paywallFeature1Title: 'Tutte le 500 domande OLR 2',
     paywallFeature1Sub: 'Raccolta completa di domande secondo gli standard svizzeri asa senza limitazioni.',
     paywallFeature2Title: 'Simulazione dinamica dell\'esame',
-    paywallFeature2Sub: 'Esami casuali illimitati con timer reale di 45 minuti.',
+    paywallFeature2Sub:
+        'Esami casuali illimitati con timer reale di 45 minuti.',
     paywallFeature3Title: '100% Offline e senza pubblicità',
     paywallFeature3Sub: 'Acquisto una tantum – nessun abbonamento, nessuna registrazione, nessuna pubblicità.',
     paywallLater: 'Più tardi',
@@ -654,12 +664,13 @@ class UiTranslations {
     disclaimerP2: 'L\'associazione dei servizi della circolazione (asa) e le autorità cantonali non pubblicano le domande ufficiali originali.',
     disclaimerP3: 'Il nostro catalogo di 500 domande è stato redatto accuratamente in base all\'ordinanza ufficiale (OLR 2, RS 822.222) e alle direttive asa. Copre tutti gli argomenti e tipi di domande in modo realistico.',
     btnUnderstandContinue: 'Ho capito e continua',
-    resultPassSub: 'Congratulazioni! Hai raggiunto la soglia per superare l\'esame.',
+    resultPassSub:
+        'Congratulazioni! Hai raggiunto la soglia per superare l\'esame.',
     resultFailSub: 'Per superare l\'esame ufficiale sono necessarie almeno 27 risposte corrette su 30 (90%) (massimo 3 errori).',
     statOpen: 'Aperte',
     guaranteeTitle: 'Garantisci il successo all\'esame',
-    guaranteeSub: 'Sblocca tutte le 500 domande originali (2026) secondo l\'OLR 2 svizzero.',
-    guaranteeBtn: 'Sblocca tutte le 500 domande (2026) 🔓 (CHF 15.00)',
+    guaranteeSub: 'Sblocca tutte le 500 domande di esercitazione (2027) secondo l\'OLR 2 svizzero.',
+    guaranteeBtn: 'Sblocca tutte le 500 domande (2027) 🔓 (CHF 15.00)',
     btnReviewAnswers: 'Rivedi risposte & spiegazioni',
     btnRepeatExam: 'Ripeti l\'esame',
     btnBackToMenu: 'Torna al menu principal',
@@ -676,6 +687,39 @@ class UiTranslations {
       case 'de':
       default:
         return de;
+    }
+  }
+}
+
+extension PremiumCampaignUi on UiTranslations {
+  String get campaignLanguage {
+    if (identical(this, UiTranslations.fr)) return "fr";
+    if (identical(this, UiTranslations.it)) return "it";
+    return "de";
+  }
+
+  String get campaignTitle =>
+      PremiumCampaign.title(campaignLanguage, DateTime.now());
+
+  String get premiumActiveTitle {
+    switch (campaignLanguage) {
+      case "fr":
+        return "Version complète active · 500 questions débloquées";
+      case "it":
+        return "Versione completa attiva · 500 domande sbloccate";
+      default:
+        return "Vollversion aktiv · Alle 500 Fragen freigeschaltet";
+    }
+  }
+
+  String get premiumActiveSubtitle {
+    switch (campaignLanguage) {
+      case "fr":
+        return "Accès à vie au catalogue BPT 121 2027.";
+      case "it":
+        return "Accesso a vita al catalogo BPT 121 2027.";
+      default:
+        return "Lebenslanger Zugriff auf den BPT 121 Fragenkatalog 2027.";
     }
   }
 }
