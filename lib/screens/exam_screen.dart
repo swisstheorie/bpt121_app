@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../config/exam_config.dart';
 import '../models/exam_result.dart';
 import '../models/question.dart';
@@ -11,13 +13,7 @@ import '../services/storage_service.dart';
 import '../theme/app_colors.dart';
 import '../ui_translations.dart';
 
-enum ExamMode {
-  standard,
-  topic,
-  mistakes,
-  favorites,
-  simulation,
-}
+enum ExamMode { standard, topic, mistakes, favorites, simulation }
 
 class ExamScreen extends StatefulWidget {
   final String language;
@@ -86,13 +82,16 @@ class _ExamScreenState extends State<ExamScreen> {
         language: widget.language,
       );
     } else if (widget.mode == ExamMode.simulation) {
-      _questions = QuestionService.generateSimulationExam(language: widget.language);
+      _questions = QuestionService.generateSimulationExam(
+        language: widget.language,
+      );
     } else {
       _questions = QuestionService.getFreeQuestions(widget.language);
     }
 
     if (_isSimulation) {
-      final defaultSeconds = _questions.length >= ExamConfig.fullExamQuestionCount
+      final defaultSeconds =
+          _questions.length >= ExamConfig.fullExamQuestionCount
           ? ExamConfig.fullExamDurationSeconds
           : ExamConfig.shortExamDurationSeconds;
       _remainingSeconds = widget.timeLimitSeconds ?? defaultSeconds;
@@ -153,7 +152,11 @@ class _ExamScreenState extends State<ExamScreen> {
                       color: colors.accentGold.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(Icons.workspace_premium_rounded, color: colors.accentGold, size: 26),
+                    child: Icon(
+                      Icons.workspace_premium_rounded,
+                      color: colors.accentGold,
+                      size: 26,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -209,7 +212,9 @@ class _ExamScreenState extends State<ExamScreen> {
                   backgroundColor: colors.accentGold,
                   foregroundColor: const Color(0xFF0C131F),
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: () async {
                   Navigator.of(ctx).pop();
@@ -221,7 +226,9 @@ class _ExamScreenState extends State<ExamScreen> {
                     });
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text('✨ Vollversion erfolgreich freigeschaltet!'),
+                        content: const Text(
+                          '✨ Vollversion erfolgreich freigeschaltet!',
+                        ),
                         backgroundColor: colors.successJade,
                         duration: const Duration(seconds: 3),
                       ),
@@ -249,7 +256,9 @@ class _ExamScreenState extends State<ExamScreen> {
                         });
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('✨ Frühere Käufe erfolgreich wiederhergestellt!'),
+                            content: const Text(
+                              '✨ Frühere Käufe erfolgreich wiederhergestellt!',
+                            ),
                             backgroundColor: colors.successJade,
                             duration: const Duration(seconds: 3),
                           ),
@@ -257,7 +266,9 @@ class _ExamScreenState extends State<ExamScreen> {
                       } else if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('Keine früheren Käufe gefunden.'),
+                            content: const Text(
+                              'Keine früheren Käufe gefunden.',
+                            ),
                             backgroundColor: colors.accentGold,
                             duration: const Duration(seconds: 3),
                           ),
@@ -294,7 +305,12 @@ class _ExamScreenState extends State<ExamScreen> {
     );
   }
 
-  Widget _buildPaywallFeature(AppThemeColors colors, IconData icon, String title, String subtitle) {
+  Widget _buildPaywallFeature(
+    AppThemeColors colors,
+    IconData icon,
+    String title,
+    String subtitle,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -518,7 +534,11 @@ class _ExamScreenState extends State<ExamScreen> {
         ),
         title: Row(
           children: [
-            Icon(Icons.assignment_turned_in_rounded, color: colors.accentGold, size: 24),
+            Icon(
+              Icons.assignment_turned_in_rounded,
+              color: colors.accentGold,
+              size: 24,
+            ),
             const SizedBox(width: 10),
             Text(
               ui.submitDialogTitle,
@@ -566,7 +586,10 @@ class _ExamScreenState extends State<ExamScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(ui.btnContinueExam, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              ui.btnContinueExam,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -574,7 +597,10 @@ class _ExamScreenState extends State<ExamScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(ui.btnSubmitNow, style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              ui.btnSubmitNow,
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -648,7 +674,9 @@ class _ExamScreenState extends State<ExamScreen> {
       if (autoSubmitted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Zeit abgelaufen! Die Prüfung wurde automatisch abgegeben.'),
+            content: Text(
+              'Zeit abgelaufen! Die Prüfung wurde automatisch abgegeben.',
+            ),
             backgroundColor: AppColors.coralRed,
             duration: Duration(seconds: 3),
           ),
@@ -667,7 +695,13 @@ class _ExamScreenState extends State<ExamScreen> {
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: colors.borderSubtle, width: 0.8),
         ),
-        title: Text(ui.exitDialogTitle, style: TextStyle(color: colors.textPrimary, fontWeight: FontWeight.bold)),
+        title: Text(
+          ui.exitDialogTitle,
+          style: TextStyle(
+            color: colors.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         content: Text(
           ui.exitDialogMessage,
           style: TextStyle(color: colors.textSecondary, fontSize: 14),
@@ -675,7 +709,10 @@ class _ExamScreenState extends State<ExamScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(ui.btnContinueExam, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              ui.btnContinueExam,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -721,7 +758,8 @@ class _ExamScreenState extends State<ExamScreen> {
     });
 
     if (_isSimulation) {
-      final defaultSeconds = _questions.length >= ExamConfig.fullExamQuestionCount
+      final defaultSeconds =
+          _questions.length >= ExamConfig.fullExamQuestionCount
           ? ExamConfig.fullExamDurationSeconds
           : ExamConfig.shortExamDurationSeconds;
       _remainingSeconds = widget.timeLimitSeconds ?? defaultSeconds;
@@ -794,7 +832,11 @@ class _ExamScreenState extends State<ExamScreen> {
             // Question overview button in simulation
             if (_isSimulationActive)
               IconButton(
-                icon: Icon(Icons.grid_view_rounded, color: colors.primaryAccent, size: 22),
+                icon: Icon(
+                  Icons.grid_view_rounded,
+                  color: colors.primaryAccent,
+                  size: 22,
+                ),
                 tooltip: 'Fragenübersicht',
                 onPressed: _showQuestionNavigatorSheet,
               ),
@@ -803,8 +845,12 @@ class _ExamScreenState extends State<ExamScreen> {
             if (_questions.isNotEmpty && !_isExamFinished)
               IconButton(
                 icon: Icon(
-                  _isCurrentFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
-                  color: _isCurrentFavorite ? colors.accentGold : colors.textSecondary,
+                  _isCurrentFavorite
+                      ? Icons.star_rounded
+                      : Icons.star_outline_rounded,
+                  color: _isCurrentFavorite
+                      ? colors.accentGold
+                      : colors.textSecondary,
                   size: 24,
                 ),
                 tooltip: 'Favorit',
@@ -816,8 +862,10 @@ class _ExamScreenState extends State<ExamScreen> {
           child: _questions.isEmpty
               ? _buildEmptyView()
               : _isExamFinished
-                  ? (_isReviewMode ? _buildReviewView(colors) : _buildResultView(colors))
-                  : _buildQuestionView(colors),
+              ? (_isReviewMode
+                    ? _buildReviewView(colors)
+                    : _buildResultView(colors))
+              : _buildQuestionView(colors),
         ),
       ),
     );
@@ -868,7 +916,9 @@ class _ExamScreenState extends State<ExamScreen> {
   // ─── Question Navigator Bottom Sheet ──────────────────────────
   void _showQuestionNavigatorSheet() {
     final colors = AppColors.of(context);
-    final answeredCount = _simulationAnswers.values.where((v) => v != null).length;
+    final answeredCount = _simulationAnswers.values
+        .where((v) => v != null)
+        .length;
     final unansweredCount = _questions.length - answeredCount;
 
     showModalBottomSheet(
@@ -893,7 +943,11 @@ class _ExamScreenState extends State<ExamScreen> {
                       children: [
                         Text(
                           'Fragenübersicht',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: colors.textPrimary),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: colors.textPrimary,
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -901,13 +955,19 @@ class _ExamScreenState extends State<ExamScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: unansweredCount > 0 ? colors.accentGold : colors.successJade,
+                            color: unansweredCount > 0
+                                ? colors.accentGold
+                                : colors.successJade,
                           ),
                         ),
                       ],
                     ),
                     IconButton(
-                      icon: Icon(Icons.close_rounded, size: 20, color: colors.textSecondary),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: 20,
+                        color: colors.textSecondary,
+                      ),
                       onPressed: () => Navigator.of(ctx).pop(),
                     ),
                   ],
@@ -941,8 +1001,14 @@ class _ExamScreenState extends State<ExamScreen> {
                                   : colors.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: isCurrent
-                                  ? Border.all(color: colors.accentGold, width: 2.0)
-                                  : Border.all(color: colors.borderSubtle, width: 0.8),
+                                  ? Border.all(
+                                      color: colors.accentGold,
+                                      width: 2.0,
+                                    )
+                                  : Border.all(
+                                      color: colors.borderSubtle,
+                                      width: 0.8,
+                                    ),
                             ),
                             child: Text(
                               '${idx + 1}',
@@ -978,14 +1044,12 @@ class _ExamScreenState extends State<ExamScreen> {
 
     if (widget.mode == ExamMode.mistakes) {
       title = 'Keine offenen Fehler – Perfekt vorbereitet!';
-      message =
-          'Hervorragend! Aktuell sind keine falschen Fragen in Ihrer Fehler-Box gespeichert. Alle bisher geübten Fragen wurden fehlerfrei gelöst.';
+      message = 'Hervorragend! Aktuell sind keine falschen Fragen in Ihrer Fehler-Box gespeichert. Alle bisher geübten Fragen wurden fehlerfrei gelöst.';
       iconData = Icons.verified_rounded;
       iconColor = colors.successJade;
     } else if (widget.mode == ExamMode.favorites) {
       title = 'Keine Favoriten markiert';
-      message =
-          'Noch keine Fragen gemerkt. Tippen Sie während einer Übung oder Prüfung auf den Stern, um wichtige Fragen hier gezielt zu wiederholen.';
+      message = 'Noch keine Fragen gemerkt. Tippen Sie während einer Übung oder Prüfung auf den Stern, um wichtige Fragen hier gezielt zu wiederholen.';
       iconData = Icons.star_outline_rounded;
       iconColor = colors.accentGold;
     }
@@ -1014,11 +1078,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   color: iconColor.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
-                  iconData,
-                  size: 48,
-                  color: iconColor,
-                ),
+                child: Icon(iconData, size: 48, color: iconColor),
               ),
               const SizedBox(height: 18),
               Text(
@@ -1079,101 +1139,107 @@ class _ExamScreenState extends State<ExamScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-          // Progress Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '${ui.questionWord} ${_currentIndex + 1} ${ui.ofWord} ${_questions.length}',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: colors.textSecondary,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: colors.borderSubtle, width: 0.8),
-                  ),
-                  child: Text(
-                    question.category,
+              // Progress Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '${ui.questionWord} ${_currentIndex + 1} ${ui.ofWord} ${_questions.length}',
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: colors.primaryAccent,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: colors.textSecondary,
                     ),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: colors.borderSubtle,
+                          width: 0.8,
+                        ),
+                      ),
+                      child: Text(
+                        question.category,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: colors.primaryAccent,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 6,
+                  backgroundColor: colors.surface,
+                  valueColor: AlwaysStoppedAnimation<Color>(colors.successJade),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Question Card
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: colors.cardBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: colors.borderSubtle, width: 0.8),
+                ),
+                child: Text(
+                  question.text,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: colors.textPrimary,
+                    height: 1.45,
                   ),
                 ),
               ),
+              const SizedBox(height: 20),
+
+              // Options List (A, B, C)
+              ...List.generate(question.options.length, (index) {
+                return _buildOptionTile(
+                  index: index,
+                  text: question.options[index],
+                  correctIndex: question.correctIndex,
+                  colors: colors,
+                );
+              }),
+
+              // Practice Mode: Explanation Banner (Only when answered)
+              if (!_isSimulation && _isAnswerChecked) ...[
+                const SizedBox(height: 16),
+                _buildExplanationBox(question, colors),
+              ],
+
+              const SizedBox(height: 24),
+
+              // Action Buttons
+              if (_isSimulation)
+                _buildSimulationNavigationRow(colors)
+              else
+                _buildPracticeNextButton(colors),
             ],
           ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 6,
-              backgroundColor: colors.surface,
-              valueColor: AlwaysStoppedAnimation<Color>(colors.successJade),
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Question Card
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: colors.cardBg,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: colors.borderSubtle, width: 0.8),
-            ),
-            child: Text(
-              question.text,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: colors.textPrimary,
-                height: 1.45,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // Options List (A, B, C)
-          ...List.generate(question.options.length, (index) {
-            return _buildOptionTile(
-              index: index,
-              text: question.options[index],
-              correctIndex: question.correctIndex,
-              colors: colors,
-            );
-          }),
-
-          // Practice Mode: Explanation Banner (Only when answered)
-          if (!_isSimulation && _isAnswerChecked) ...[
-            const SizedBox(height: 16),
-            _buildExplanationBox(question, colors),
-          ],
-
-          const SizedBox(height: 24),
-
-          // Action Buttons
-          if (_isSimulation)
-            _buildSimulationNavigationRow(colors)
-          else
-            _buildPracticeNextButton(colors),
-        ],
+        ),
       ),
-    ),
-  ),
-);
+    );
   }
 
   Widget _buildSimulationNavigationRow(AppThemeColors colors) {
@@ -1181,41 +1247,53 @@ class _ExamScreenState extends State<ExamScreen> {
 
     return Row(
       children: [
-        // Zurück Button
-        Expanded(
-          flex: 1,
-          child: SizedBox(
-            height: 52,
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: colors.borderSubtle),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              onPressed: _currentIndex > 0 ? _previousQuestion : null,
-              child: Text(
-                ui.btnBack,
-                style: TextStyle(color: colors.textPrimary, fontWeight: FontWeight.w600),
+        // Previous question is available only after question one.
+        if (_currentIndex > 0) ...[
+          Expanded(
+            flex: 1,
+            child: SizedBox(
+              height: 52,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: colors.borderSubtle),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: _previousQuestion,
+                child: Text(
+                  ui.btnBack,
+                  style: TextStyle(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 12),
+          const SizedBox(width: 12),
+        ],
 
         // Nächste / Prüfung beenden Button
         Expanded(
-          flex: 2,
+          flex: 1,
           child: SizedBox(
             height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: colors.accentGold,
                 foregroundColor: const Color(0xFF0C131F),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: _nextQuestionSimulation,
               child: Text(
                 isLast ? ui.btnFinishExam : ui.btnNext,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -1244,10 +1322,7 @@ class _ExamScreenState extends State<ExamScreen> {
           _currentIndex + 1 < _questions.length
               ? ui.btnNext
               : 'Ergebnis anzeigen',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -1291,7 +1366,10 @@ class _ExamScreenState extends State<ExamScreen> {
               const Spacer(),
               if (question.isVerified)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.successJade.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(100),
@@ -1303,7 +1381,11 @@ class _ExamScreenState extends State<ExamScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.verified_rounded, size: 12, color: colors.successJade),
+                      Icon(
+                        Icons.verified_rounded,
+                        size: 12,
+                        color: colors.successJade,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         'Verifiziert',
@@ -1374,7 +1456,9 @@ class _ExamScreenState extends State<ExamScreen> {
                     letters[index],
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: isSelected ? const Color(0xFF0C131F) : colors.textSecondary,
+                      color: isSelected
+                          ? const Color(0xFF0C131F)
+                          : colors.textSecondary,
                       fontSize: 14,
                     ),
                   ),
@@ -1405,7 +1489,9 @@ class _ExamScreenState extends State<ExamScreen> {
     Color backgroundColor = colors.cardBg;
     Color borderColor = isSelected ? colors.accentGold : colors.borderSubtle;
     Color letterBg = isSelected ? colors.accentGold : colors.surface;
-    Color letterColor = isSelected ? const Color(0xFF0C131F) : colors.textSecondary;
+    Color letterColor = isSelected
+        ? const Color(0xFF0C131F)
+        : colors.textSecondary;
     Color textColor = colors.textPrimary;
     Widget? trailingIcon;
 
@@ -1415,7 +1501,10 @@ class _ExamScreenState extends State<ExamScreen> {
         borderColor = colors.successJade;
         letterBg = colors.successJade;
         letterColor = Colors.white;
-        trailingIcon = Icon(Icons.check_circle_rounded, color: colors.successJade);
+        trailingIcon = Icon(
+          Icons.check_circle_rounded,
+          color: colors.successJade,
+        );
       } else if (isSelected) {
         backgroundColor = colors.coralRed.withValues(alpha: 0.15);
         borderColor = colors.coralRed;
@@ -1438,7 +1527,9 @@ class _ExamScreenState extends State<ExamScreen> {
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: borderColor,
-              width: (isSelected || (_isAnswerChecked && isCorrect)) ? 1.5 : 0.8,
+              width: (isSelected || (_isAnswerChecked && isCorrect))
+                  ? 1.5
+                  : 0.8,
             ),
           ),
           child: Row(
@@ -1534,7 +1625,10 @@ class _ExamScreenState extends State<ExamScreen> {
             if (_isTimerExpired) ...[
               Container(
                 margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: colors.coralRed.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
@@ -1543,12 +1637,20 @@ class _ExamScreenState extends State<ExamScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.timer_off_rounded, color: colors.coralRed, size: 16),
+                    Icon(
+                      Icons.timer_off_rounded,
+                      color: colors.coralRed,
+                      size: 16,
+                    ),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
                         'Zeit abgelaufen – Automatisch abgegeben',
-                        style: TextStyle(color: colors.coralRed, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: colors.coralRed,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -1561,11 +1663,11 @@ class _ExamScreenState extends State<ExamScreen> {
             Text(
               isPassed
                   ? (total == ExamConfig.fullExamQuestionCount
-                      ? 'Herzlichen Glückwunsch! Sie haben mit $correctCount von 30 Richtigen den offiziellen Schweizer Standard bestanden.'
-                      : ui.resultPassSub)
+                        ? 'Herzlichen Glückwunsch! Sie haben mit $correctCount von 30 Richtigen den offiziellen Schweizer Standard bestanden.'
+                        : ui.resultPassSub)
                   : (total == ExamConfig.fullExamQuestionCount
-                      ? ui.resultFailSub
-                      : 'Für das Bestehen sind mindestens $requiredScore von $total richtigen Antworten (%90) erforderlich.'),
+                        ? ui.resultFailSub
+                        : 'Für das Bestehen sind mindestens $requiredScore von $total richtigen Antworten (%90) erforderlich.'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -1694,7 +1796,9 @@ class _ExamScreenState extends State<ExamScreen> {
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: isPassed ? colors.successJade : colors.coralRed,
+                            color: isPassed
+                                ? colors.successJade
+                                : colors.coralRed,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -1784,7 +1888,10 @@ class _ExamScreenState extends State<ExamScreen> {
                       style: FilledButton.styleFrom(
                         backgroundColor: colors.accentGold,
                         foregroundColor: const Color(0xFF0C131F),
-                        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 14),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 13,
+                          horizontal: 14,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -1793,7 +1900,10 @@ class _ExamScreenState extends State<ExamScreen> {
                       icon: const Icon(Icons.lock_open_rounded, size: 18),
                       label: Text(
                         ui.guaranteeBtn,
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -1812,7 +1922,9 @@ class _ExamScreenState extends State<ExamScreen> {
                     backgroundColor: colors.surface,
                     foregroundColor: colors.textPrimary,
                     side: BorderSide(color: colors.borderSubtle),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   onPressed: () {
                     setState(() {
@@ -1820,7 +1932,10 @@ class _ExamScreenState extends State<ExamScreen> {
                       _currentIndex = 0;
                     });
                   },
-                  icon: Icon(Icons.rate_review_rounded, color: colors.accentGold),
+                  icon: Icon(
+                    Icons.rate_review_rounded,
+                    color: colors.accentGold,
+                  ),
                   label: Text(
                     ui.btnReviewAnswers,
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
@@ -1838,7 +1953,9 @@ class _ExamScreenState extends State<ExamScreen> {
                 style: FilledButton.styleFrom(
                   backgroundColor: colors.accentGold,
                   foregroundColor: const Color(0xFF0C131F),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: _restartExam,
                 icon: const Icon(Icons.refresh_rounded),
@@ -1857,7 +1974,9 @@ class _ExamScreenState extends State<ExamScreen> {
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: colors.borderSubtle),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: () => Navigator.of(context).pop(),
                 child: Text(
@@ -1893,13 +2012,23 @@ class _ExamScreenState extends State<ExamScreen> {
               Flexible(
                 child: Text(
                   'Überprüfung: Frage ${_currentIndex + 1} von ${_questions.length}',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: colors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: colors.textSecondary,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               TextButton(
                 onPressed: () => setState(() => _isReviewMode = false),
-                child: Text('Zum Ergebnis', style: TextStyle(color: colors.accentGold, fontWeight: FontWeight.bold)),
+                child: Text(
+                  'Zum Ergebnis',
+                  style: TextStyle(
+                    color: colors.accentGold,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1915,7 +2044,12 @@ class _ExamScreenState extends State<ExamScreen> {
             ),
             child: Text(
               question.text,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: colors.textPrimary, height: 1.4),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: colors.textPrimary,
+                height: 1.4,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -1939,9 +2073,20 @@ class _ExamScreenState extends State<ExamScreen> {
               trailing = Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.check_circle_rounded, color: colors.successJade, size: 18),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    color: colors.successJade,
+                    size: 18,
+                  ),
                   const SizedBox(width: 4),
-                  Text(ui.correctBadge, style: TextStyle(color: colors.successJade, fontSize: 11, fontWeight: FontWeight.bold)),
+                  Text(
+                    ui.correctBadge,
+                    style: TextStyle(
+                      color: colors.successJade,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               );
             } else if (wasChosen) {
@@ -1954,7 +2099,14 @@ class _ExamScreenState extends State<ExamScreen> {
                 children: [
                   Icon(Icons.cancel_rounded, color: colors.coralRed, size: 18),
                   const SizedBox(width: 4),
-                  Text('Ihre Wahl', style: TextStyle(color: colors.coralRed, fontSize: 11, fontWeight: FontWeight.bold)),
+                  Text(
+                    'Ihre Wahl',
+                    style: TextStyle(
+                      color: colors.coralRed,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               );
             }
@@ -1962,11 +2114,17 @@ class _ExamScreenState extends State<ExamScreen> {
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: bgColor,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: borderColor, width: (isCorrect || wasChosen) ? 1.5 : 0.8),
+                  border: Border.all(
+                    color: borderColor,
+                    width: (isCorrect || wasChosen) ? 1.5 : 0.8,
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -1974,14 +2132,28 @@ class _ExamScreenState extends State<ExamScreen> {
                       width: 28,
                       height: 28,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: letterBg, borderRadius: BorderRadius.circular(6)),
-                      child: Text(letters[idx], style: TextStyle(color: letterColor, fontWeight: FontWeight.bold, fontSize: 13)),
+                      decoration: BoxDecoration(
+                        color: letterBg,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        letters[idx],
+                        style: TextStyle(
+                          color: letterColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         question.options[idx],
-                        style: TextStyle(fontSize: 13, color: colors.textPrimary, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: colors.textPrimary,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                     ?trailing,
@@ -2001,9 +2173,16 @@ class _ExamScreenState extends State<ExamScreen> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.help_outline_rounded, size: 16, color: colors.textSecondary),
+                  Icon(
+                    Icons.help_outline_rounded,
+                    size: 16,
+                    color: colors.textSecondary,
+                  ),
                   const SizedBox(width: 8),
-                  Text('Diese Frage wurde nicht beantwortet (0 Punkte).', style: TextStyle(fontSize: 12, color: colors.textSecondary)),
+                  Text(
+                    'Diese Frage wurde nicht beantwortet (0 Punkte).',
+                    style: TextStyle(fontSize: 12, color: colors.textSecondary),
+                  ),
                 ],
               ),
             ),
@@ -2020,18 +2199,30 @@ class _ExamScreenState extends State<ExamScreen> {
                   style: OutlinedButton.styleFrom(
                     side: BorderSide(color: colors.borderSubtle),
                   ),
-                  onPressed: _currentIndex > 0 ? () => setState(() => _currentIndex--) : null,
-                  child: Text('Vorherige', style: TextStyle(color: colors.textPrimary)),
+                  onPressed: _currentIndex > 0
+                      ? () => setState(() => _currentIndex--)
+                      : null,
+                  child: Text(
+                    'Vorherige',
+                    style: TextStyle(color: colors.textPrimary),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: colors.primaryAccent, foregroundColor: colors.onPrimary),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.primaryAccent,
+                    foregroundColor: colors.onPrimary,
+                  ),
                   onPressed: _currentIndex + 1 < _questions.length
                       ? () => setState(() => _currentIndex++)
                       : () => setState(() => _isReviewMode = false),
-                  child: Text(_currentIndex + 1 < _questions.length ? 'Nächste' : 'Fertig'),
+                  child: Text(
+                    _currentIndex + 1 < _questions.length
+                        ? 'Nächste'
+                        : 'Fertig',
+                  ),
                 ),
               ),
             ],

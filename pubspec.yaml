@@ -40,6 +40,7 @@ dependencies:
   in_app_purchase: ^3.2.0
   in_app_purchase_storekit: ^0.4.14
   shared_preferences_foundation: 2.5.4
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:

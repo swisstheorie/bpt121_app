@@ -1,3 +1,5 @@
+import "widgets/update_announcement_card.dart";
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,9 +13,18 @@ import 'services/storage_service.dart';
 import 'theme/app_colors.dart';
 import 'ui_translations.dart';
 
-void main() {
+String appVersionLabel = "—";
+
+Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  try {
+    final info = await PackageInfo.fromPlatform();
+    appVersionLabel = "${info.version} (Build ${info.buildNumber})";
+  } catch (_) {
+    appVersionLabel = "—";
+  }
+
   runApp(const Bpt121App());
 }
 
@@ -1424,6 +1435,12 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
 
           // 3. Hero Exam Preparation Master Card (Cockpit)
           _buildHeroExamMasterCard(lang),
+          const SizedBox(height: 12),
+          UpdateAnnouncementCard(
+            language: lang.code,
+            premium: _isPremium,
+          ),
+
           const SizedBox(height: 12),
 
           // 4. Last Exam Result Card (if any)
@@ -3402,7 +3419,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     ),
                   ),
                   child: Text(
-                    _isPremium ? 'PRO / Vollversion ✨' : ui.freeVersion,
+                    _isPremium ? ui.proVersion : ui.freeVersion,
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -3865,7 +3882,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 _buildInfoTile(
                   Icons.info_outline_rounded,
                   ui.appVersion,
-                  '1.0.0 (Build 2026.1)',
+                  appVersionLabel,
                 ),
               ],
             ),
@@ -3918,7 +3935,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           // Subtle elegant footer
           Center(
             child: Text(
-              'Version 1.0.0 (Build 2026.1) • Made for Switzerland 🇨🇭',
+              'BPT 121 • Switzerland 🇨🇭',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
