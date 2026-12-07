@@ -1127,7 +1127,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Result view displays upgrade CTA
-    expect(find.text('Prüfungsreife garantieren'), findsOneWidget);
+    expect(find.text('Gezielt auf die Prüfung vorbereiten'), findsOneWidget);
     final upgradeBtnFinder = find.text('Alle 500 Prüfungsfragen (2027) freischalten 🔓 (CHF 15.00)');
     expect(upgradeBtnFinder, findsOneWidget);
 
@@ -1136,7 +1136,7 @@ void main() {
     await tester.tap(upgradeBtnFinder);
     await tester.pumpAndSettle();
 
-    expect(find.text('BPT 121 Vollversion freischalten'), findsOneWidget);
+    expect(find.text('BPT 121 Vollversion freischalten 🔓'), findsOneWidget);
     expect(find.text('Jetzt freischalten (CHF 15.00)'), findsOneWidget);
     expect(find.text('Käufe wiederherstellen'), findsOneWidget);
   });

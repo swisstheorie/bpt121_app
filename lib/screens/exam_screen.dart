@@ -164,7 +164,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'BPT 121 Vollversion freischalten',
+                          ui.unlockFullTitle,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -173,7 +173,7 @@ class _ExamScreenState extends State<ExamScreen> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'CHF 15.00 (Einmalig · Lebenslanger Zugriff)',
+                          ui.paywallPriceSub,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -189,22 +189,22 @@ class _ExamScreenState extends State<ExamScreen> {
               _buildPaywallFeature(
                 colors,
                 Icons.all_inclusive_rounded,
-                'Alle 500 ARV 2 Prüfungsfragen',
-                'Kompletter Fragenpool nach Schweizer asa Standard (2026) ohne Sperren.',
+                ui.paywallFeature1Title,
+                ui.paywallFeature1Sub,
               ),
               const SizedBox(height: 12),
               _buildPaywallFeature(
                 colors,
                 Icons.shuffle_rounded,
-                'Dynamische Prüfungssimulation',
-                'Unbegrenzte Zufallsprüfungen mit realem 45-Minuten-Timer.',
+                ui.paywallFeature2Title,
+                ui.paywallFeature2Sub,
               ),
               const SizedBox(height: 12),
               _buildPaywallFeature(
                 colors,
                 Icons.wifi_off_rounded,
-                '100% Offline & Werbefrei',
-                'Einmaliger Kauf – kein Abo, keine Registrierung, keine Werbung.',
+                ui.paywallFeature3Title,
+                ui.paywallFeature3Sub,
               ),
               const SizedBox(height: 24),
               FilledButton.icon(
@@ -226,8 +226,8 @@ class _ExamScreenState extends State<ExamScreen> {
                     });
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text(
-                          '✨ Vollversion erfolgreich freigeschaltet!',
+                        content: Text(
+                          ui.localizedPurchaseSuccess,
                         ),
                         backgroundColor: colors.successJade,
                         duration: const Duration(seconds: 3),
@@ -236,9 +236,9 @@ class _ExamScreenState extends State<ExamScreen> {
                   }
                 },
                 icon: const Icon(Icons.check_circle_rounded, size: 20),
-                label: const Text(
-                  'Jetzt freischalten (CHF 15.00)',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                label: Text(
+                  ui.unlockFullBtn,
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(height: 12),
@@ -256,8 +256,8 @@ class _ExamScreenState extends State<ExamScreen> {
                         });
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text(
-                              '✨ Frühere Käufe erfolgreich wiederhergestellt!',
+                            content: Text(
+                              ui.localizedRestoreSuccess,
                             ),
                             backgroundColor: colors.successJade,
                             duration: const Duration(seconds: 3),
@@ -266,8 +266,8 @@ class _ExamScreenState extends State<ExamScreen> {
                       } else if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text(
-                              'Keine früheren Käufe gefunden.',
+                            content: Text(
+                              ui.localizedRestoreEmpty,
                             ),
                             backgroundColor: colors.accentGold,
                             duration: const Duration(seconds: 3),
@@ -276,7 +276,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       }
                     },
                     child: Text(
-                      'Käufe wiederherstellen',
+                      ui.localizedRestoreButton,
                       style: TextStyle(
                         fontSize: 12.5,
                         color: colors.textSecondary,
@@ -288,7 +288,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   TextButton(
                     onPressed: () => Navigator.of(ctx).pop(),
                     child: Text(
-                      'Später',
+                      ui.localizedLater,
                       style: TextStyle(
                         fontSize: 12.5,
                         color: colors.textSecondary,

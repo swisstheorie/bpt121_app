@@ -3253,11 +3253,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Ihre Privatsphäre hat bei uns oberste Priorität.\n\n'
-                '• Offline & Lokal: Alle Ihre Prüfungsergebnisse, Lernfortschritte, Fehler-Listen und Favoriten werden ausschliesslich lokal auf Ihrem Gerät gespeichert.\n\n'
-                '• Kein Tracking: Wir erheben keine personenbezogenen Tracking-Daten, erstellen keine Nutzerprofile und teilen keine Daten mit Werbenetzwerken.\n\n'
-                '• Transaktionen: In-App-Käufe werden ausschliesslich über die sicheren Zahlungsdienste des jeweiligen App Stores (Google Play / Apple App Store) abgewickelt.\n\n'
-                'Stand: 2026 • Schweiz',
+                ui.localizedPrivacyBody,
                 style: TextStyle(
                   fontSize: 13,
                   color: colors.secondaryText,
@@ -3274,7 +3270,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Schliessen', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(ui.localizedLegalClose, style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -3296,7 +3292,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Nutzungsbedingungen (AGB)',
+                ui.localizedTermsTitle,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -3312,11 +3308,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'BPT 121 Taxi Theorie ist eine unabhängige Schweizer Lernsoftware zur Vorbereitung auf die Theorieprüfung für den gewerbsmässigen Personentransport (BPT / Code 121 gemäss ARV 2).\n\n'
-                '• Offizieller Lehrplan: Die Fragen und Antworten orientieren sich am offiziellen Anforderungskatalog der Vereinigung der Strassenverkehrsämter (asa) und der Chauffeurzulassungsverordnung (CZV / ARV 2).\n\n'
-                '• Haftungsausschluss: Die Nutzung der App ersetzt nicht die offizielle Anmeldung und Prüfung beim zuständigen kantonalen Strassenverkehrsamt. Für das Prüfungsergebnis wird keine rechtliche Gewähr übernommen.\n\n'
-                '• Lizenz: Der Einmalkauf (CHF 15.00) gewährt eine unbegrenzte, nicht-übertragbare Einzelnutzerlizenz inklusive aller Aktualisierungen für 2026.\n\n'
-                'Stand: 2026 • Schweiz',
+                ui.localizedTermsBody,
                 style: TextStyle(
                   fontSize: 13,
                   color: colors.secondaryText,
@@ -3333,7 +3325,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Schliessen', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(ui.localizedLegalClose, style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),

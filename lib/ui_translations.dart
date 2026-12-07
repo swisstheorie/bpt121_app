@@ -372,7 +372,7 @@ class UiTranslations {
     paywallPriceSub: 'CHF 15.00 (Einmalig · Lebenslanger Zugriff)',
     paywallFeature1Title: 'Alle 500 ARV 2 Prüfungsfragen',
     paywallFeature1Sub:
-        'Kompletter Fragenpool nach Schweizer asa Standard ohne Sperren.',
+        'Alle 500 Übungsfragen des BPT 121 Fragenkatalogs 2027.',
     paywallFeature2Title: 'Dynamische Prüfungssimulation',
     paywallFeature2Sub:
         'Unbegrenzte Zufallsprüfungen mit realem 45–Minuten-Timer.',
@@ -405,7 +405,7 @@ class UiTranslations {
         'Herzlichen Glückwunsch! Sie haben die Bestehensgrenze erreicht.',
     resultFailSub: 'Für das offizielle Bestehen sind mindestens 27 von 30 richtigen Antworten (%90) erforderlich (maximal 3 Fehler).',
     statOpen: 'Offen',
-    guaranteeTitle: 'Prüfungsreife garantieren',
+    guaranteeTitle: 'Gezielt auf die Prüfung vorbereiten',
     guaranteeSub:
         'Alle 500 Übungsfragen (2027) nach Schweizer ARV 2 freischalten.',
     guaranteeBtn: 'Alle 500 Prüfungsfragen (2027) freischalten 🔓 (CHF 15.00)',
@@ -506,7 +506,7 @@ class UiTranslations {
     resetProgress: 'Réinitialiser la progression',
     paywallPriceSub: 'CHF 15.00 (Unique · Accès à vie)',
     paywallFeature1Title: 'Toutes les 500 questions OTR 2',
-    paywallFeature1Sub: 'Ensemble complet des questions selon les normes suisses asa, sans restriction.',
+    paywallFeature1Sub: 'Les 500 questions de préparation du catalogue BPT 121 2027.',
     paywallFeature2Title: 'Simulation d\'examen dynamique',
     paywallFeature2Sub:
         'Examens aléatoires illimités avec un chronomètre réel de 45 minutes.',
@@ -537,7 +537,7 @@ class UiTranslations {
     resultPassSub: 'Félicitations ! Vous avez atteint le seuil de réussite.',
     resultFailSub: 'Pour réussir l\'examen officiel, au moins 27 réponses correctes sur 30 (90%) sont requises (3 fautes au maximum).',
     statOpen: 'Restantes',
-    guaranteeTitle: 'Garantir la réussite',
+    guaranteeTitle: 'Se préparer efficacement à l’examen',
     guaranteeSub: 'Débloquez les 500 questions d’entraînement (2027) selon l\'OTR 2 suisse.',
     guaranteeBtn: 'Débloquer les 500 questions (2027) 🔓 (CHF 15.00)',
     btnReviewAnswers: 'Revoir les réponses & explications',
@@ -636,7 +636,7 @@ class UiTranslations {
     resetProgress: 'Reimposta progresso',
     paywallPriceSub: 'CHF 15.00 (Una tantum · Accesso a vita)',
     paywallFeature1Title: 'Tutte le 500 domande OLR 2',
-    paywallFeature1Sub: 'Raccolta completa di domande secondo gli standard svizzeri asa senza limitazioni.',
+    paywallFeature1Sub: 'Tutte le 500 domande di preparazione del catalogo BPT 121 2027.',
     paywallFeature2Title: 'Simulazione dinamica dell\'esame',
     paywallFeature2Sub:
         'Esami casuali illimitati con timer reale di 45 minuti.',
@@ -668,7 +668,7 @@ class UiTranslations {
         'Congratulazioni! Hai raggiunto la soglia per superare l\'esame.',
     resultFailSub: 'Per superare l\'esame ufficiale sono necessarie almeno 27 risposte corrette su 30 (90%) (massimo 3 errori).',
     statOpen: 'Aperte',
-    guaranteeTitle: 'Garantisci il successo all\'esame',
+    guaranteeTitle: 'Preparati efficacemente all’esame',
     guaranteeSub: 'Sblocca tutte le 500 domande di esercitazione (2027) secondo l\'OLR 2 svizzero.',
     guaranteeBtn: 'Sblocca tutte le 500 domande (2027) 🔓 (CHF 15.00)',
     btnReviewAnswers: 'Rivedi risposte & spiegazioni',
@@ -722,4 +722,77 @@ extension PremiumCampaignUi on UiTranslations {
         return "Lebenslanger Zugriff auf den BPT 121 Fragenkatalog 2027.";
     }
   }
+}
+
+
+extension LocalizedPurchaseMessages on UiTranslations {
+  String _purchaseText(String de, String fr, String it) {
+    if (identical(this, UiTranslations.fr)) return fr;
+    if (identical(this, UiTranslations.it)) return it;
+    return de;
+  }
+
+  String get localizedPurchaseSuccess => _purchaseText(
+    "✨ Vollversion erfolgreich freigeschaltet!",
+    "✨ Version complète activée avec succès !",
+    "✨ Versione completa attivata con successo!",
+  );
+
+  String get localizedRestoreSuccess => _purchaseText(
+    "✨ Frühere Käufe erfolgreich wiederhergestellt!",
+    "✨ Achats restaurés avec succès !",
+    "✨ Acquisti ripristinati con successo!",
+  );
+
+  String get localizedRestoreEmpty => _purchaseText(
+    "Keine früheren Käufe gefunden.",
+    "Aucun achat antérieur trouvé.",
+    "Nessun acquisto precedente trovato.",
+  );
+
+  String get localizedRestoreButton => _purchaseText(
+    "Käufe wiederherstellen",
+    "Restaurer les achats",
+    "Ripristina acquisti",
+  );
+
+  String get localizedLater => _purchaseText(
+    "Später",
+    "Plus tard",
+    "Più tardi",
+  );
+}
+
+
+extension LocalizedLegalTexts on UiTranslations {
+  String get localizedPrivacyBody {
+    if (identical(this, UiTranslations.fr)) return "Vos progrès, résultats, favoris et listes d’erreurs sont enregistrés localement sur votre appareil.\n\nL’application ne contient aucune publicité et n’utilise aucun suivi publicitaire personnalisé.\n\nLes achats et leur restauration sont gérés par Apple App Store ou Google Play. Une connexion Internet peut être nécessaire.\n\nDes services techniques, notamment le chargement des polices, peuvent également utiliser Internet.\n\nMise à jour : 07.12.2026";
+    if (identical(this, UiTranslations.it)) return "I progressi, i risultati, i preferiti e gli elenchi degli errori vengono salvati localmente sul dispositivo.\n\nL’app non contiene pubblicità e non utilizza il tracciamento pubblicitario personalizzato.\n\nGli acquisti e il loro ripristino sono gestiti tramite Apple App Store o Google Play. Potrebbe essere necessaria una connessione Internet.\n\nAnche servizi tecnici come il caricamento dei caratteri possono utilizzare Internet.\n\nAggiornamento: 07.12.2026";
+    return "Ihre Lernfortschritte, Prüfungsergebnisse, Favoriten und Fehlerlisten werden lokal auf Ihrem Gerät gespeichert.\n\nDie App enthält keine Werbung und verwendet kein personalisiertes Werbetracking.\n\nKäufe und deren Wiederherstellung werden über Apple App Store oder Google Play abgewickelt. Dafür kann eine Internetverbindung erforderlich sein.\n\nAuch technische Dienste wie das Laden von Schriftarten können eine Internetverbindung verwenden.\n\nStand: 07.12.2026";
+  }
+
+  String get localizedTermsBody {
+    if (identical(this, UiTranslations.fr)) return "BPT 121 Taxi Theorie est une application indépendante de préparation à l’examen théorique suisse BPT 121.\n\nLes 500 questions du catalogue 2027 sont des questions d’entraînement et non des questions officielles publiées par les autorités.\n\nL’application ne remplace ni l’examen officiel ni l’inscription auprès de l’autorité compétente. La réussite n’est pas garantie.\n\nLa version complète est débloquée par un achat intégré unique, sans abonnement. Les droits d’accès déjà acquis sont conservés.\n\nLe prix applicable est affiché par la boutique concernée.\n\nLes droits légaux des consommateurs restent inchangés.\n\nMise à jour : 07.12.2026";
+    if (identical(this, UiTranslations.it)) return "BPT 121 Taxi Theorie è un’app indipendente per la preparazione all’esame teorico svizzero BPT 121.\n\nLe 500 domande del catalogo 2027 sono domande di esercitazione e non quesiti ufficiali pubblicati dalle autorità.\n\nL’app non sostituisce l’esame ufficiale né l’iscrizione presso l’autorità competente. Il superamento dell’esame non è garantito.\n\nLa versione completa viene sbloccata con un unico acquisto in-app, senza abbonamento. I diritti di accesso già acquisiti rimangono validi.\n\nIl prezzo applicabile è indicato nello store.\n\nI diritti legali dei consumatori restano invariati.\n\nAggiornamento: 07.12.2026";
+    return "BPT 121 Taxi Theorie ist eine unabhängige Lernsoftware zur Vorbereitung auf die schweizerische BPT-121-Theorieprüfung.\n\nDie 500 Übungsfragen des Katalogs 2027 dienen der Prüfungsvorbereitung. Sie sind keine offiziell herausgegebenen Prüfungsfragen.\n\nDie App ersetzt weder die amtliche Prüfung noch die Anmeldung bei der zuständigen Behörde. Ein Prüfungserfolg wird nicht garantiert.\n\nDie Vollversion wird durch einen einmaligen In-App-Kauf freigeschaltet. Es besteht kein Abonnement. Bereits erworbene Zugangsrechte bleiben erhalten.\n\nDer verbindliche Kaufpreis wird vom jeweiligen App Store angezeigt.\n\nGesetzliche Verbraucherrechte bleiben unberührt.\n\nStand: 07.12.2026";
+  }
+
+  String get localizedLegalClose {
+    if (identical(this, UiTranslations.fr)) return "Fermer";
+    if (identical(this, UiTranslations.it)) return "Chiudi";
+    return "Schliessen";
+  }
+
+  String get localizedPrivacyTitle {
+    if (identical(this, UiTranslations.fr)) return "Confidentialité";
+    if (identical(this, UiTranslations.it)) return "Privacy";
+    return "Datenschutz";
+  }
+
+  String get localizedTermsTitle {
+    if (identical(this, UiTranslations.fr)) return "Conditions d’utilisation";
+    if (identical(this, UiTranslations.it)) return "Condizioni di utilizzo";
+    return "Nutzungsbedingungen (AGB)";
+  }
+
 }
