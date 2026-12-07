@@ -155,7 +155,7 @@ void main() {
       201: 0, 202: 1, 203: 1, 204: 0, 205: 0, 206: 0, 207: 1, 208: 0, 209: 1, 210: 0,
       211: 0, 212: 1, 213: 1, 214: 0, 215: 1, 216: 0, 217: 0, 218: 1, 219: 0, 220: 0,
       221: 1, 222: 0, 223: 1, 224: 0, 225: 0, 226: 1, 227: 0, 228: 0, 229: 2, 230: 1,
-      231: 1, 232: 1, 233: 2, 234: 1, 235: 1, 236: 1, 237: 1, 238: 1, 239: 1, 240: 0,
+      231: 1, 232: 1, 233: 2, 234: 1, 235: 1, 236: 1, 237: 0, 238: 1, 239: 1, 240: 0,
       241: 2, 242: 1, 243: 1, 244: 0, 245: 2, 246: 0, 247: 1, 248: 1, 249: 1, 250: 1,
       251: 2, 252: 1, 253: 1, 254: 2, 255: 2, 256: 1, 257: 2, 258: 1, 259: 0, 260: 1,
       261: 1, 262: 1, 263: 1, 264: 1, 265: 1, 266: 1, 267: 1, 268: 1, 269: 0, 270: 0,
@@ -167,7 +167,7 @@ void main() {
       321: 1, 322: 0, 323: 0, 324: 1, 325: 1, 326: 1, 327: 0, 328: 0,
       329: 0, 330: 0, 331: 0, 332: 0, 333: 0, 334: 0, 335: 0, 336: 0, 337: 0, 338: 0,
       339: 0, 340: 0, 341: 0, 342: 0, 343: 0, 344: 0, 345: 0, 346: 0, 347: 0, 348: 0,
-      349: 0, 350: 0, 351: 0, 352: 0, 353: 0, 354: 0, 355: 0, 356: 0, 357: 0, 358: 0,
+      349: 0, 350: 0, 351: 2, 352: 0, 353: 0, 354: 1, 355: 0, 356: 0, 357: 0, 358: 0,
       359: 0, 360: 0, 361: 0, 362: 0, 363: 0, 364: 0, 365: 0, 366: 0, 367: 0, 368: 0,
       369: 0, 370: 0, 371: 0, 372: 0, 373: 0, 374: 0, 375: 0, 376: 0, 377: 0, 378: 0,
       379: 0, 380: 0, 381: 0, 382: 0, 383: 0, 384: 0, 385: 0, 386: 0, 387: 0, 388: 0,
@@ -179,7 +179,7 @@ void main() {
       439: 0, 440: 0, 441: 0, 442: 0, 443: 0, 444: 0, 445: 0, 446: 0, 447: 0, 448: 0,
       449: 0, 450: 0, 451: 0, 452: 0, 453: 0, 454: 0, 455: 0, 456: 0, 457: 0, 458: 0,
       459: 0, 460: 0, 461: 0, 462: 0, 463: 0, 464: 0, 465: 0, 466: 0, 467: 0, 468: 0,
-      469: 0, 470: 0, 471: 0, 472: 0, 473: 0, 474: 0, 475: 0, 476: 0, 477: 0, 478: 0,
+      469: 0, 470: 0, 471: 0, 472: 1, 473: 0, 474: 0, 475: 0, 476: 0, 477: 0, 478: 0,
       479: 0, 480: 0, 481: 0, 482: 0, 483: 0, 484: 0, 485: 0, 486: 0, 487: 0, 488: 0,
       489: 0, 490: 0, 491: 0, 492: 0, 493: 0, 494: 0, 495: 0, 496: 0, 497: 0, 498: 0,
       499: 0, 500: 0,
@@ -313,7 +313,7 @@ void main() {
   });
 
   testWidgets(
-      'Profile tab language gating: keeps Deutsch active and gates French and Italian',
+      'Profile language switching: German, French and Italian',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'bpt121_selected_language': 'de',
       'bpt121_disclaimer_seen': true});
@@ -330,23 +330,24 @@ void main() {
 
     // Verify upgrade card in Profile tab when not premium
     expect(find.text('BPT 121 Vollversion freischalten 🔓'), findsOneWidget);
-    expect(find.text('500 aktuelle Fragen (2026) · CHF 14.90 (Einmalig)'), findsOneWidget);
+    expect(find.text('500 aktuelle Fragen (2026) · CHF 15.00 (Einmalig)'), findsOneWidget);
 
-    // Verify "Bald verfügbar (Update)" tags for French and Italian
-    expect(find.text('Bald verfügbar (Update)'), findsNWidgets(2));
-
-    // Tap on Français (interaction is disabled)
+    expect(find.text('Bald verfügbar (Update)'), findsNothing);
     await tester.ensureVisible(find.text('Français'));
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
-
-    // Switch back to Home tab to confirm language remained Deutsch
+    expect(await StorageService.getSavedLanguage(), 'fr');
+    await tester.ensureVisible(find.text('Italiano'));
+    await tester.tap(find.text('Italiano'));
+    await tester.pumpAndSettle();
+    expect(await StorageService.getSavedLanguage(), 'it');
+    await tester.ensureVisible(find.text('Deutsch'));
+    await tester.tap(find.text('Deutsch'));
+    await tester.pumpAndSettle();
+    expect(await StorageService.getSavedLanguage(), 'de');
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('BPT 121 Taxi Theorie'), findsWidgets);
-
-    // Confirm persisted language remains 'de'
-    expect(await StorageService.getSavedLanguage(), 'de');
+    expect(find.text('Prüfung starten'), findsOneWidget);
   });
 
   testWidgets(
@@ -519,8 +520,8 @@ void main() {
     final geltQuestions = QuestionService.getQuestionsByTopic('arv2_geltungsbereich');
 
     expect(lenkQuestions.length, 65);
-    expect(arbeitQuestions.length, 87);
-    expect(pausenQuestions.length, 36);
+    expect(arbeitQuestions.length, 81);
+    expect(pausenQuestions.length, 42);
     expect(ruheQuestions.length, 85);
     expect(dokQuestions.length, 90);
     expect(geltQuestions.length, 137);
@@ -1127,7 +1128,7 @@ void main() {
 
     // Result view displays upgrade CTA
     expect(find.text('Prüfungsreife garantieren'), findsOneWidget);
-    final upgradeBtnFinder = find.text('Alle 500 Prüfungsfragen (2026) freischalten 🔓 (CHF 14.90)');
+    final upgradeBtnFinder = find.text('Alle 500 Prüfungsfragen (2026) freischalten 🔓 (CHF 15.00)');
     expect(upgradeBtnFinder, findsOneWidget);
 
     // Tap upgrade CTA opens paywall bottom sheet
@@ -1136,7 +1137,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('BPT 121 Vollversion freischalten'), findsOneWidget);
-    expect(find.text('Jetzt freischalten (CHF 14.90)'), findsOneWidget);
+    expect(find.text('Jetzt freischalten (CHF 15.00)'), findsOneWidget);
     expect(find.text('Käufe wiederherstellen'), findsOneWidget);
   });
 

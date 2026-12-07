@@ -117,8 +117,7 @@ class QuestionService {
   ///
   /// [language]: 'de', 'fr' veya 'it'. Tanımsız dil için Almanca liste döner.
   ///
-  /// NOT: Şu anda tüm dillerde aynı 5 Almanca örnek soru kullanılmaktadır.
-  /// Fransızca ve İtalyanca soru çevirileri, onaylandıkça eklenecektir.
+  /// Her desteklenen dil için o dildeki 500 soruyu döndürür.
   static List<Question> getFreeQuestions(String language) {
     switch (language) {
       case 'fr':
@@ -137,7 +136,9 @@ class QuestionService {
   /// Belirli bir konuya ait soruları döndürür.
   static List<Question> getQuestionsByTopic(String topicId, {String language = 'de'}) {
     final canonical = _canonicalTopicId(topicId);
-    return _allFreeQuestions.where((q) => _canonicalTopicId(q.topicId) == canonical).toList();
+    return getFreeQuestions(language)
+        .where((q) => _canonicalTopicId(q.topicId) == canonical)
+        .toList();
   }
 
   static String _canonicalTopicId(String id) {

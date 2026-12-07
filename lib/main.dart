@@ -924,7 +924,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           language: _selectedLanguage.code,
           mode: ExamMode.mistakes,
           customQuestions: wrongQuestions,
-          customTitle: '${topic.getTitle(_selectedLanguage.code)} – Fehler üben',
+          customTitle: '${topic.getTitle(_selectedLanguage.code)} – ${ui.practiceMistakes}',
         ),
       ),
     );
@@ -2503,7 +2503,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
 
           // 6 Rebuilt Topic Cards with interactive stats and mistake drill action
           ...topics.map((topic) {
-            final topicQuestions = QuestionService.getQuestionsByTopic(topic.id);
+            final topicQuestions = QuestionService.getQuestionsByTopic(
+              topic.id,
+              language: _selectedLanguage.code,
+            );
             final total = topicQuestions.length;
             final accessibleQuestions = QuestionService.getAccessibleQuestionsByTopic(
               topic.id,
