@@ -1,3 +1,4 @@
+import "widgets/app_update_card.dart";
 import "widgets/update_announcement_card.dart";
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -1435,6 +1436,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
 
           // 3. Hero Exam Preparation Master Card (Cockpit)
           _buildHeroExamMasterCard(lang),
+          AppUpdateCard(language: lang.code),
           const SizedBox(height: 12),
           UpdateAnnouncementCard(
             language: lang.code,
@@ -3927,7 +3929,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           // Subtle elegant footer
           Center(
             child: Text(
-              'BPT 121 • Switzerland 🇨🇭',
+              'BPT 121 • $appVersionLabel • Switzerland 🇨🇭',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,

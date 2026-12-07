@@ -358,7 +358,7 @@ class UiTranslations {
     restorePurchases: 'Käufe wiederherstellen',
     storeKitSub: 'StoreKit / Google Play',
     privacyPolicy: 'Datenschutzerklärung',
-    privacySub: 'Offline & DSGVO-konform',
+    privacySub: "Lokale Speicherung & Datenschutz",
     termsOfUse: 'Nutzungsbedingungen (AGB)',
     termsSub: 'AGB & Richtlinien',
     officialDisclaimer: 'Offizieller Prüfungshinweis',
@@ -493,7 +493,7 @@ class UiTranslations {
     restorePurchases: 'Restaurer les achats',
     storeKitSub: 'StoreKit / Google Play',
     privacyPolicy: 'Protection des données',
-    privacySub: 'Hors ligne et conforme RGPD',
+    privacySub: "Stockage local et confidentialité",
     termsOfUse: 'Conditions d\'utilisation (CGU)',
     termsSub: 'CGU & Directives',
     officialDisclaimer: 'Avis officiel d\'examen',
@@ -623,7 +623,7 @@ class UiTranslations {
     restorePurchases: 'Ripristina acquisti',
     storeKitSub: 'StoreKit / Google Play',
     privacyPolicy: 'Informativa sulla privacy',
-    privacySub: 'Offline e conforme GDPR',
+    privacySub: "Memorizzazione locale e privacy",
     termsOfUse: 'Condizioni di utilizzo (CGU)',
     termsSub: 'Termini e direttive',
     officialDisclaimer: 'Avviso ufficiale d\'esame',
@@ -766,9 +766,9 @@ extension LocalizedPurchaseMessages on UiTranslations {
 
 extension LocalizedLegalTexts on UiTranslations {
   String get localizedPrivacyBody {
-    if (identical(this, UiTranslations.fr)) return "Vos progrès, résultats, favoris et listes d’erreurs sont enregistrés localement sur votre appareil.\n\nL’application ne contient aucune publicité et n’utilise aucun suivi publicitaire personnalisé.\n\nLes achats et leur restauration sont gérés par Apple App Store ou Google Play. Une connexion Internet peut être nécessaire.\n\nDes services techniques, notamment le chargement des polices, peuvent également utiliser Internet.\n\nMise à jour : 07.12.2026";
-    if (identical(this, UiTranslations.it)) return "I progressi, i risultati, i preferiti e gli elenchi degli errori vengono salvati localmente sul dispositivo.\n\nL’app non contiene pubblicità e non utilizza il tracciamento pubblicitario personalizzato.\n\nGli acquisti e il loro ripristino sono gestiti tramite Apple App Store o Google Play. Potrebbe essere necessaria una connessione Internet.\n\nAnche servizi tecnici come il caricamento dei caratteri possono utilizzare Internet.\n\nAggiornamento: 07.12.2026";
-    return "Ihre Lernfortschritte, Prüfungsergebnisse, Favoriten und Fehlerlisten werden lokal auf Ihrem Gerät gespeichert.\n\nDie App enthält keine Werbung und verwendet kein personalisiertes Werbetracking.\n\nKäufe und deren Wiederherstellung werden über Apple App Store oder Google Play abgewickelt. Dafür kann eine Internetverbindung erforderlich sein.\n\nAuch technische Dienste wie das Laden von Schriftarten können eine Internetverbindung verwenden.\n\nStand: 07.12.2026";
+    if (identical(this, UiTranslations.fr)) return "Vos progrès, résultats, favoris et listes d’erreurs sont enregistrés localement sur votre appareil.\n\nL’application ne contient aucune publicité et n’utilise aucun suivi publicitaire personnalisé.\n\nLes achats et leur restauration sont gérés par Apple App Store ou Google Play. Une connexion Internet peut être nécessaire.\n\nDes services techniques, notamment le chargement des polices, peuvent également utiliser Internet. Au démarrage, l’application peut contacter Apple ou Google Play pour vérifier la disponibilité d’une nouvelle version. Aucun progrès, résultat ou favori n’est transmis par cette vérification. Des données techniques telles que l’adresse IP peuvent être traitées lors de la connexion.\n\nMise à jour : 07.12.2026";
+    if (identical(this, UiTranslations.it)) return "I progressi, i risultati, i preferiti e gli elenchi degli errori vengono salvati localmente sul dispositivo.\n\nL’app non contiene pubblicità e non utilizza il tracciamento pubblicitario personalizzato.\n\nGli acquisti e il loro ripristino sono gestiti tramite Apple App Store o Google Play. Potrebbe essere necessaria una connessione Internet.\n\nAnche servizi tecnici come il caricamento dei caratteri possono utilizzare Internet. All’avvio, l’app può contattare Apple o Google Play per verificare la disponibilità di una nuova versione. Durante questo controllo non vengono trasmessi progressi, risultati o preferiti. La connessione può comportare il trattamento di dati tecnici come l’indirizzo IP.\n\nAggiornamento: 07.12.2026";
+    return "Ihre Lernfortschritte, Prüfungsergebnisse, Favoriten und Fehlerlisten werden lokal auf Ihrem Gerät gespeichert.\n\nDie App enthält keine Werbung und verwendet kein personalisiertes Werbetracking.\n\nKäufe und deren Wiederherstellung werden über Apple App Store oder Google Play abgewickelt. Dafür kann eine Internetverbindung erforderlich sein.\n\nAuch technische Dienste wie das Laden von Schriftarten können eine Internetverbindung verwenden. Beim Start kann die App Apple oder Google Play kontaktieren, um die Verfügbarkeit einer neuen Version zu prüfen. Dabei werden keine Lernfortschritte, Prüfungsergebnisse oder Favoriten übertragen. Bei der Verbindung können technische Netzwerkdaten wie die IP-Adresse verarbeitet werden.\n\nStand: 07.12.2026";
   }
 
   String get localizedTermsBody {
