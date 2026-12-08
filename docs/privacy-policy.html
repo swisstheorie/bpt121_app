@@ -1,34 +1,20 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datenschutzerklärung / Privacy Policy – BPT 121 Schweiz</title>
-  <style>
+<html lang="de-CH"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPT 121 Taxi Theorie - Privacy &amp; Support</title>
+<style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --swiss-red: #d52b1e;
-      --taxi-gold: #ffc700;
-      --border: #334155;
-      --tag-bg: #1e3a8a;
-      --tag-text: #93c5fd;
-      --success-bg: rgba(34, 197, 94, 0.15);
-      --success-text: #4ade80;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f8fafc;
-        --card-bg: #ffffff;
-        --text-main: #0f172a;
-        --text-muted: #64748b;
-        --border: #e2e8f0;
-        --tag-bg: #eff6ff;
-        --tag-text: #1d4ed8;
-      }
+      --bg-primary: #0C131F;
+      --bg-surface: #141C2B;
+      --bg-card: #1A2436;
+      --accent-gold: #FFC800;
+      --accent-gold-hover: #E6B400;
+      --accent-red: #DA291C;
+      --text-primary: #F0F4FC;
+      --text-secondary: #9BA8C0;
+      --border-color: rgba(255, 200, 0, 0.2);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
@@ -38,341 +24,228 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-family);
       line-height: 1.65;
-      padding: 24px 16px 80px 16px;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
+      padding: 0;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
+      background: linear-gradient(180deg, #182233 0%, var(--bg-primary) 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 48px 24px 36px;
       text-align: center;
-      padding: 40px 0 24px 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
     }
 
-    .badge-bar {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .badge {
+    .brand-container {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 9999px;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent-gold);
+      box-shadow: 0 4px 16px rgba(255, 200, 0, 0.25);
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    .swiss-pill {
+      display: inline-block;
+      background: rgba(218, 41, 28, 0.15);
+      border: 1px solid rgba(218, 41, 28, 0.6);
+      color: #FF5A4D;
+      padding: 4px 12px;
+      border-radius: 20px;
       font-size: 13px;
-      font-weight: 600;
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .badge-accent {
-      background: rgba(255, 199, 0, 0.15);
-      color: var(--taxi-gold);
-      border-color: rgba(255, 199, 0, 0.3);
-    }
-
-    h1 {
+    .page-title {
       font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: var(--accent-gold);
       margin-bottom: 8px;
     }
 
-    .subtitle {
-      font-size: 16px;
-      color: var(--text-muted);
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 15px;
     }
 
-    .lang-switcher {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 24px;
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
     }
 
-    .lang-btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text-main);
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-      transition: all 0.2s ease;
-      text-decoration: none;
-    }
-
-    .lang-btn:hover {
-      border-color: var(--taxi-gold);
-    }
-
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent-gold);
       border-radius: 16px;
-      padding: 32px 28px;
-      margin-bottom: 28px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+      margin-bottom: 36px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .summary-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .summary-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .summary-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #2ED573;
+      font-weight: 900;
+    }
+
+    section {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
     }
 
     h2 {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
-      margin-top: 24px;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h2:first-of-type {
-      margin-top: 0;
-    }
-
-    h3 {
-      font-size: 17px;
-      font-weight: 600;
-      margin-top: 16px;
-      margin-bottom: 6px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     p {
+      color: var(--text-secondary);
+      font-size: 15px;
       margin-bottom: 14px;
-      color: var(--text-main);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text-primary);
     }
 
     ul {
       margin-left: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      color: var(--text-secondary);
+      font-size: 15px;
     }
 
     li {
       margin-bottom: 6px;
     }
 
-    .highlight-box {
-      background: rgba(30, 41, 59, 0.6);
-      border-left: 4px solid var(--taxi-gold);
+    .contact-box {
+      background: var(--bg-card);
+      border-left: 4px solid var(--accent-gold);
       padding: 16px 20px;
-      border-radius: 0 8px 8px 0;
-      margin: 18px 0;
-    }
-
-    .highlight-box p {
-      margin-bottom: 0;
-      font-weight: 500;
+      border-radius: 8px;
+      margin-top: 14px;
     }
 
     footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 24px;
       text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 48px;
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      background: #080D15;
     }
 
-    a {
-      color: var(--taxi-gold);
+    footer a {
+      color: var(--accent-gold);
       text-decoration: none;
     }
 
-    a:hover {
+    footer a:hover {
       text-decoration: underline;
     }
   </style>
-</head>
-<body>
-
-  <div class="container">
-    <header>
-      <div class="badge-bar">
-        <span class="badge">✓ 100% Offline-App</span>
-        <span class="badge">✓ Keine Datenerfassung / Zero Tracking</span>
-        <span class="badge badge-accent">CH-DSG & EU-DSGVO Konform</span>
-      </div>
-      <h1>BPT 121 Schweiz / Taxi ARV 2 Theorie</h1>
-      <p class="subtitle">Datenschutzerklärung / Privacy Policy</p>
-      <div class="lang-switcher">
-        <a href="#de" class="lang-btn">Deutsch (DE)</a>
-        <a href="#en" class="lang-btn">English (EN)</a>
-      </div>
-    </header>
-
-    <!-- GERMAN SECTION -->
-    <article id="de" class="section-card">
-      <h2>1. Übersicht &amp; Grundsatz</h2>
-      <p>
-        Der Schutz Ihrer Privatsphäre hat für uns höchste Priorität. Diese Datenschutzerklärung informiert Sie über die Verarbeitung personenbezogener Daten bei der Nutzung der mobilen Lern-App <strong>BPT 121 Schweiz / Taxi ARV 2 Theorie</strong> gemäss dem <strong>Bundesgesetz über den Datenschutz (revDSG, Schweiz)</strong> sowie der <strong>EU-Datenschutz-Grundverordnung (DSGVO)</strong>.
-      </p>
-
-      <div class="highlight-box">
-        <p>
-          <strong>Kernaussage:</strong> Die Lernfunktionen der App <em>BPT 121 Schweiz</em> können offline genutzt werden. SwissTheorie überträgt keine Lernfortschritte an eigene Server. Für In-App-Käufe und deren Wiederherstellung kann eine Verbindung zu Apple oder Google Play erforderlich sein.
-        </p>
-      </div>
-
-      <h2>2. Verantwortliche Stelle</h2>
-      <p>Verantwortlich für die Datenverarbeitung im Sinne der Datenschutzgesetze ist:</p>
-      <p>
-        <strong>SwissTheorie</strong><br>
-        E-Mail: <a href="mailto:degirmenci.ch@gmail.com">degirmenci.ch@gmail.com</a><br>
-        Webseite: <a href="https://github.com">https://github.com</a>
-      </p>
-
-      <h2>3. Erfassung und Speicherung von Daten</h2>
-      <h3>3.1 Keine Erfassung personenbezogener Daten</h3>
-      <p>
-        Beim Herunterladen, Starten und Nutzen der App werden keine personenbezogenen Identifikationsmerkmale erhoben. Wir verlangen weder Registrierung, Login, Name, E-Mail-Adresse noch Telefonnummer.
-      </p>
-
-      <h3>3.2 Ausschliesslich lokale Speicherung auf Ihrem Endgerät</h3>
-      <p>
-        Zur Gewährleistung der Lernfunktionen werden folgende Informationen ausschliesslich <strong>lokal im geschützten App-Speicher</strong> (Sandboxed Storage) Ihres Geräts hinterlegt:
-      </p>
-      <ul>
-        <li><strong>Lernfortschritt &amp; Prüfungsergebnisse:</strong> Datum, Punktezahl, Quote und Bestehensstatus von absolvierten Probeprüfungen.</li>
-        <li><strong>Fragen-Statistiken:</strong> Lokal vermerkte falsch beantwortete Fragen zur gezielten Wiederholung.</li>
-        <li><strong>Favoriten:</strong> Durch Sie markierte Lesezeichen für spezifische Prüfungsfragen.</li>
-        <li><strong>App-Einstellungen:</strong> Gewählte Sprache (Deutsch, Französisch, Italienisch).</li>
-      </ul>
-      <p>
-        Diese Daten verlassen zu keinem Zeitpunkt Ihr Gerät. Es existiert keine Cloud-Synchronisation und keine Anbindung an externe Datenbanken.
-      </p>
-
-      <h2>4. Berechtigungen des Endgeräts</h2>
-      <p>
-        Die App benötigt <strong>keine sensiblen Systemberechtigungen</strong>:
-      </p>
-      <ul>
-        <li>Kein Zugriff auf Standortdaten (GPS)</li>
-        <li>Kein Zugriff auf Kontakte, Adressbuch oder Kalender</li>
-        <li>Kein Zugriff auf Kamera oder Mikrofon</li>
-        <li>Kein Zugriff auf Fotos oder externe Speicherdateien</li>
-        <li>Keine Werbe-ID-Abfragen (IDFA / AAID)</li>
-      </ul>
-
-      <h2>5. Analyse-Tools, Werbenetzwerke &amp; Drittanbieter</h2>
-      <p>
-        Die App enthält:
-      </p>
-      <ul>
-        <li><strong>Keine Werbeeinblendungen</strong> (Ad-free)</li>
-        <li><strong>Keine Werbe-Tracking-SDKs</strong> (kein Google AdMob, kein Meta Pixel, kein Unity Ads)</li>
-        <li><strong>Keine Analytics-Tracker</strong> (kein Google Analytics, kein Firebase Analytics, kein Mixpanel)</li>
-        <li><strong>Keine Social-Media-Plugins</strong></li>
-      </ul>
-
-      <h2>6. Rechte der Nutzer (Auskunft, Löschung)</h2>
-      <p>
-        Da alle Daten ausschliesslich lokal auf Ihrem Gerät gespeichert sind, haben Sie jederzeit die vollständige Kontrolle:
-      </p>
-      <ul>
-        <li><strong>Löschung aller Daten:</strong> Sie können Ihren Lernstand direkt in der App unter dem Menüpunkt <em>Profil &gt; Lernstand zurücksetzen</em> löschen oder die App deinstallieren. Dabei werden die betreffenden lokal gespeicherten Lerndaten entfernt. Gerätesicherungen und Kaufbelege bei Apple oder Google können davon unberührt bleiben.</li>
-      </ul>
-
-      <h2>7. Aktualität und Änderungen</h2>
-      <p>
-        Diese Datenschutzerklärung ist aktuell gültig und datiert vom <strong>Oktober 2026</strong>. Bei künftigen Funktionserweiterungen der App wird die Erklärung entsprechend angepasst.
-      </p>
-    </article>
-
-    <!-- ENGLISH SECTION -->
-    <article id="en" class="section-card">
-      <h2>1. Overview &amp; Principles</h2>
-      <p>
-        Protecting your privacy is of paramount importance to us. This Privacy Policy informs you about the processing of personal data when using the mobile study application <strong>BPT 121 Schweiz / Taxi ARV 2 Theorie</strong> in accordance with the <strong>Swiss Federal Act on Data Protection (revDSG / FADP)</strong> and the <strong>EU General Data Protection Regulation (GDPR)</strong>.
-      </p>
-
-      <div class="highlight-box">
-        <p>
-          <strong>Summary:</strong> The learning features of the <em>BPT 121 Schweiz</em> app can be used offline. SwissTheorie does not transmit learning progress to its own servers. In-app purchases and purchase restoration may require a connection to Apple or Google Play.
-        </p>
-      </div>
-
-      <h2>2. Data Controller</h2>
-      <p>Responsible party within the meaning of applicable data protection laws is:</p>
-      <p>
-        <strong>SwissTheorie</strong><br>
-        Email: <a href="mailto:degirmenci.ch@gmail.com">degirmenci.ch@gmail.com</a><br>
-        Website: <a href="https://github.com">https://github.com</a>
-      </p>
-
-      <h2>3. Data Collection and Local Storage</h2>
-      <h3>3.1 No Personal Data Collection</h3>
-      <p>
-        When installing and using the app, no personal identification data is collected. No registration, user account, email address, or phone number is required.
-      </p>
-
-      <h3>3.2 Local On-Device Storage Only</h3>
-      <p>
-        To deliver its educational features, the app stores the following data exclusively in the <strong>local sandboxed storage</strong> of your device:
-      </p>
-      <ul>
-        <li><strong>Learning Progress &amp; Exam Results:</strong> Timestamps, scores, pass rates, and completion status of test simulations.</li>
-        <li><strong>Question Statistics:</strong> Incorrectly answered questions for targeted review and repetition.</li>
-        <li><strong>Bookmarks / Favorites:</strong> Saved questions bookmarked by you for later study.</li>
-        <li><strong>App Settings:</strong> Chosen UI language (German, French, Italian).</li>
-      </ul>
-      <p>
-        This data never leaves your device. There is no cloud sync, no tracking server, and no remote database.
-      </p>
-
-      <h2>4. Device Permissions</h2>
-      <p>
-        The application does not request or require any sensitive device permissions:
-      </p>
-      <ul>
-        <li>No access to device location (GPS)</li>
-        <li>No access to contacts or address books</li>
-        <li>No access to camera or microphone</li>
-        <li>No access to photos or general file storage</li>
-        <li>No tracking of advertising identifiers (IDFA / AAID)</li>
-      </ul>
-
-      <h2>5. Analytics, Advertising &amp; Third-Party Services</h2>
-      <p>
-        The application contains:
-      </p>
-      <ul>
-        <li><strong>No advertisements</strong> (100% ad-free experience)</li>
-        <li><strong>No advertising tracking SDKs</strong></li>
-        <li><strong>No usage analytics or crash-reporting trackers</strong></li>
-        <li><strong>No third-party data broker libraries</strong></li>
-      </ul>
-
-      <h2>6. Your Rights &amp; Data Deletion</h2>
-      <p>
-        Because all study data resides exclusively on your local device:
-      </p>
-      <ul>
-        <li><strong>Instant Data Deletion:</strong> You can erase all study statistics at any time within the app under <em>Profile &gt; Reset Learning Data</em>, or simply uninstall the application. Uninstalling normally removes local app data. Device backups and purchase records held by Apple or Google may remain unaffected.</li>
-      </ul>
-
-      <h2>7. Revisions and Contact</h2>
-      <p>
-        This Privacy Policy is effective as of <strong>October 2026</strong>. If you have questions regarding this policy, please contact <a href="mailto:degirmenci.ch@gmail.com">degirmenci.ch@gmail.com</a>.
-      </p>
-    </article>
-
-    <footer>
-      <p>© 2026 BPT 121 Schweiz / Taxi ARV 2 Theorie. Alle Rechte vorbehalten / All rights reserved.</p>
-      <p style="margin-top: 6px;">Stand / Last Updated: Oktober 2026</p>
-    </footer>
-  </div>
-
-</body>
-</html>
+</head><body><header>
+<div class="swiss-pill">🇨🇭 SCHWEIZ · ARV 2 · 2027</div>
+<h1>BPT 121 Taxi Theorie</h1>
+<p>SwissTheorie · Privacy &amp; Support</p>
+<nav aria-label="Languages"><a href="#de" style="color:#FFC800">Deutsch</a> | <a href="#fr" style="color:#FFC800">Français</a> | <a href="#it" style="color:#FFC800">Italiano</a> | <a href="#en" style="color:#FFC800">English</a></nav>
+</header><main>
+<article id="de" lang="de"><h1>Datenschutzerklärung</h1><p>Stand: 8. Dezember 2026</p>
+<section><h2>1. Verantwortliche Stelle</h2><p>SwissTheorie, Chur, Schweiz. Kontakt für Datenschutz und Support: degirmenci.ch@gmail.com.</p></section>
+<section><h2>2. Nutzung und lokale Speicherung</h2><p>Die App erfordert weder Registrierung noch Benutzerkonto. Lernfortschritt, Prüfungsergebnisse, Fehlerfragen, Favoriten, Sprache, Design und Freischaltungsstatus werden lokal auf dem Gerät gespeichert. SwissTheorie betreibt keine eigene Cloud-Synchronisierung für diese Lerndaten. Die Lernfunktionen können offline genutzt werden. Gerätesicherungen des Betriebssystems können App-Daten enthalten.</p></section>
+<section><h2>3. Käufe und Wiederherstellung</h2><p>Die Vollversion mit 500 Fragen pro Sprache wird durch einen optionalen Einmalkauf zum angezeigten Store-Preis freigeschaltet. Es besteht kein Abonnement. Apple oder Google verarbeitet die Zahlungs- und Transaktionsdaten nach den eigenen Datenschutzbestimmungen. Die App verarbeitet Produktinformationen und Kaufstatus zur Freischaltung und Wiederherstellung. SwissTheorie erhält keine vollständigen Kreditkarten- oder Bankdaten.</p></section>
+<section><h2>4. Prüfung auf App-Updates</h2><p>Die App kann automatisch prüfen, ob eine neuere Version verfügbar ist. Unter iOS wird dafür eine HTTPS-Anfrage mit App-Store-ID und Länderkennung an itunes.apple.com gesendet. Die installierte Version wird lokal mit dem Ergebnis verglichen. Unter Android erfolgt die Prüfung über Google Play. Dabei können die Plattformanbieter technische Verbindungsdaten, insbesondere die IP-Adresse, verarbeiten. Lernfortschritte werden bei dieser Prüfung nicht übertragen. Eine fehlgeschlagene Prüfung blockiert die Lernfunktionen nicht.</p></section>
+<section><h2>5. Werbung, Tracking und Berechtigungen</h2><p>Die App enthält keine Werbung und verwendet keine eigenen Analyse- oder Werbetracking-Dienste. Für die Lernfunktionen sind weder GPS-Zugriff noch Kamera, Mikrofon oder Kontakte erforderlich.</p></section>
+<section><h2>6. Rechte und Löschung</h2><p>Sie können Ihren Lernstand im Profil zurücksetzen. Bei der Deinstallation werden lokale App-Daten normalerweise entfernt. Gerätesicherungen und Store-Kaufbelege können weiterhin bestehen. Soweit das Schweizer DSG oder die DSGVO anwendbar ist, bestehen insbesondere Rechte auf Auskunft, Berichtigung und Löschung. Bei einer Kontaktaufnahme werden Ihre E-Mail-Adresse und Ihre Nachricht zur Bearbeitung der Anfrage verwendet. Anfragen richten Sie bitte an die oben genannte Adresse.</p></section>
+<section><h2>7. Unabhängigkeit</h2><p>BPT 121 Taxi Theorie ist eine unabhängige Lernanwendung zur Prüfungsvorbereitung. Sie ist kein offizielles Angebot der ASA oder einer Schweizer Behörde und garantiert keinen Prüfungserfolg.</p></section>
+</article>
+<article id="fr" lang="fr"><h1>Politique de confidentialité</h1><p>Mise à jour : 8 décembre 2026</p>
+<section><h2>1. Responsable</h2><p>SwissTheorie, Coire, Suisse. Contact pour la confidentialité et l’assistance : degirmenci.ch@gmail.com.</p></section>
+<section><h2>2. Utilisation et stockage local</h2><p>Aucune inscription ni aucun compte utilisateur ne sont requis. La progression, les résultats, les erreurs, les favoris, la langue, le thème et le statut de déverrouillage sont enregistrés localement. SwissTheorie ne synchronise pas ces données avec ses propres serveurs. Les fonctions d’apprentissage sont disponibles hors ligne. Les sauvegardes du système peuvent contenir des données de l’application.</p></section>
+<section><h2>3. Achats et restauration</h2><p>La version complète, avec 500 questions par langue, est accessible par un achat unique facultatif au prix affiché dans la boutique, sans abonnement. Apple ou Google traite les données de paiement et de transaction conformément à sa politique de confidentialité. L’application’utilise les informations du produit et le statut des achats pour le déverrouillage et la restauration. SwissTheorie ne reçoit pas vos coordonnées bancaires ou de carte complètes.</p></section>
+<section><h2>4. Vérification des mises à jour</h2><p>L’application peut rechercher automatiquement une nouvelle version. Sous iOS, une requête HTTPS contenant l’identifiant App Store et le code pays est envoyée à itunes.apple.com. La comparaison avec la version installée est locale. Sous Android, la vérification’utilise Google Play. Les fournisseurs peuvent traiter des données techniques de connexion, notamment l’adresse IP. La progression pédagogique ne fait pas partie de cette requête. Un échec de la vérification ne bloque pas l’apprentissage.</p></section>
+<section><h2>5. Publicité, suivi et autorisations</h2><p>L’application ne contient aucune publicité et n’utilise aucun service propre de suivi publicitaire ou analytique. Les fonctions d’apprentissage ne nécessitent aucun accès au GPS, à la caméra, au microphone ou aux contacts.</p></section>
+<section><h2>6. Droits et suppression</h2><p>Vous pouvez réinitialiser votre progression dans le profil. La désinstallation supprime normalement les données locales. Les sauvegardes et justificatifs d’achat peuvent subsister. Selon la LPD suisse et le RGPD applicables, vous disposez notamment de droits d’accès, de rectification et de suppression. Si vous nous contactez, votre adresse électronique et votre message servent à traiter votre demande.</p></section>
+<section><h2>7. Indépendance</h2><p>BPT 121 Taxi Theorie est une application indépendante de préparation aux examens. Elle ne constitue pas une offre officielle de l’ASA ou des autorités suisses et ne garantit pas la réussite.</p></section>
+</article>
+<article id="it" lang="it"><h1>Informativa sulla privacy</h1><p>Aggiornamento: 8 dicembre 2026</p>
+<section><h2>1. Titolare del trattamento</h2><p>SwissTheorie, Coira, Svizzera. Contatto privacy e assistenza: degirmenci.ch@gmail.com.</p></section>
+<section><h2>2. Utilizzo e archiviazione locale</h2><p>Non sono richiesti registrazione o account. Progressi, risultati, errori, preferiti, lingua, tema e stato di sblocco vengono memorizzati localmente. SwissTheorie non sincronizza questi dati con propri server. Le funzioni di studio sono disponibili offline. I backup del sistema possono contenere dati dell’app.</p></section>
+<section><h2>3. Acquisti e ripristino</h2><p>La versione completa con 500 domande per lingua è disponibile tramite un acquisto unico facoltativo al prezzo indicato nello store, senza abbonamento. Apple o Google tratta i dati di pagamento e transazione secondo la propria informativa. L’app utilizza le informazioni del prodotto e lo stato degli acquisti per lo sblocco e il ripristino. SwissTheorie non riceve i dati completi della carta o del conto bancario.</p></section>
+<section><h2>4. Verifica degli aggiornamenti</h2><p>L’app può verificare automaticamente la disponibilità di nuove versioni. Su iOS viene inviata una richiesta HTTPS a itunes.apple.com con identificativo App Store e codice paese. Il confronto con la versione installata avviene localmente. Su Android viene utilizzato Google Play. I fornitori possono trattare dati tecnici di connessione, incluso l’indirizzo IP. I progressi di studio non vengono trasmessi con questa richiesta. Una verifica non riuscita non blocca lo studio.</p></section>
+<section><h2>5. Pubblicità, tracciamento e autorizzazioni</h2><p>L’app non contiene pubblicità e non utilizza propri servizi di analisi o tracciamento pubblicitario. Le funzioni di studio non richiedono accesso a GPS, fotocamera, microfono o contatti.</p></section>
+<section><h2>6. Diritti e cancellazione</h2><p>È possibile azzerare i progressi dal profilo. La disinstallazione normalmente elimina i dati locali. Backup e ricevute di acquisto possono rimanere. Nei limiti della LPD svizzera e del GDPR applicabili, gli utenti hanno diritto di accesso, rettifica e cancellazione. In caso di contatto, indirizzo e-mail e messaggio vengono utilizzati per gestire la richiesta.</p></section>
+<section><h2>7. Indipendenza</h2><p>BPT 121 Taxi Theorie è un’app indipendente di preparazione agli esami. Non è un servizio ufficiale dell’ASA o delle autorità svizzere e non garantisce il superamento degli esami.</p></section>
+</article>
+<article id="en" lang="en"><h1>Privacy Policy</h1><p>Last updated: 8 December 2026</p>
+<section><h2>1. Data controller</h2><p>SwissTheorie, Chur, Switzerland. Privacy and support contact: degirmenci.ch@gmail.com.</p></section>
+<section><h2>2. Use and local storage</h2><p>No registration or account is required. Learning progress, results, incorrect answers, favourites, language, theme and unlock status are stored locally. SwissTheorie does not synchronise these learning records with its own servers. Learning features work offline. Operating system backups may contain app data.</p></section>
+<section><h2>3. Purchases and restoration</h2><p>The full version with 500 questions per language is available through an optional one-time purchase at the displayed store price, without a subscription. Apple or Google processes payment and transaction information under its own privacy policy. The app processes product information and purchase status for unlocking and restoration. SwissTheorie does not receive complete bank or credit card details.</p></section>
+<section><h2>4. Update checks</h2><p>The app may automatically check for newer versions. On iOS an HTTPS request containing the App Store ID and country code is sent to itunes.apple.com. The installed version is compared locally with the response. Android uses Google Play update services. Platform providers may process technical connection information, including IP addresses. Learning progress is not transmitted in these checks. A failed update check does not block learning.</p></section>
+<section><h2>5. Advertising, tracking and permissions</h2><p>The app contains no advertising and uses no proprietary analytics or advertising tracking services. Learning features do not require access to GPS, camera, microphone or contacts.</p></section>
+<section><h2>6. Rights and deletion</h2><p>Learning progress can be reset in the profile. Uninstalling normally removes local app data. Device backups and store purchase records may remain. Where applicable, Swiss data protection law and the GDPR provide rights including access, correction and deletion. If you contact us, your email address and message are used to handle your request.</p></section>
+<section><h2>7. Independence</h2><p>BPT 121 Taxi Theorie is an independent exam preparation app. It is not an official service of ASA or the Swiss authorities and does not guarantee exam success.</p></section>
+</article>
+<section><h2>Apple &amp; Google</h2>
+<p><a style="color:#FFC800" href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
+<p><a style="color:#FFC800" href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
+<p><a style="color:#FFC800" href="mailto:degirmenci.ch@gmail.com">Support: degirmenci.ch@gmail.com</a></p>
+</section></main>
+<footer>© 2026 SwissTheorie · BPT 121 Taxi Theorie</footer>
+</body></html>
