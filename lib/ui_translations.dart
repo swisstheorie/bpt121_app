@@ -1208,3 +1208,79 @@ extension ReleaseFinalTranslations on UiTranslations {
     return "Für die Prüfungssimulation mit 30 Fragen und 45 Minuten sind mindestens 30 unterschiedliche Fragen erforderlich.\n\nAktuell stehen $available geprüfte Fragen zur Verfügung.";
   }
 }
+
+
+extension ReleaseFinalExamTranslations on UiTranslations {
+  String releaseAnsweredSummary(int answered, int total, int open) {
+    if (identical(this, UiTranslations.fr)) return "$answered sur $total réponses · $open sans réponse";
+    if (identical(this, UiTranslations.it)) return "$answered di $total risposte · $open senza risposta";
+    return "$answered von $total beantwortet · $open offen";
+  }
+
+  String get releaseBackOverview {
+    if (identical(this, UiTranslations.fr)) return "Retour à la vue d’ensemble";
+    if (identical(this, UiTranslations.it)) return "Torna al riepilogo";
+    return "Zurück zur Übersicht";
+  }
+
+  String get releaseShowResult {
+    if (identical(this, UiTranslations.fr)) return "Afficher le résultat";
+    if (identical(this, UiTranslations.it)) return "Mostra il risultato";
+    return "Ergebnis anzeigen";
+  }
+
+  String get releaseExplanationLegal {
+    if (identical(this, UiTranslations.fr)) return "Explication et base légale";
+    if (identical(this, UiTranslations.it)) return "Spiegazione e base legale";
+    return "Erklärung & Rechtsgrundlage";
+  }
+
+  String get releasePassedTitle {
+    if (identical(this, UiTranslations.fr)) return "Réussi !";
+    if (identical(this, UiTranslations.it)) return "Superato!";
+    return "Bestanden!";
+  }
+
+  String releaseOfficialPassed(int correct) {
+    if (identical(this, UiTranslations.fr)) return "Félicitations ! Avec $correct bonnes réponses sur 30, vous avez atteint le seuil de réussite suisse.";
+    if (identical(this, UiTranslations.it)) return "Congratulazioni! Con $correct risposte corrette su 30, hai raggiunto la soglia di superamento svizzera.";
+    return "Herzlichen Glückwunsch! Sie haben mit $correct von 30 Richtigen den offiziellen Schweizer Standard bestanden.";
+  }
+
+  String releaseReviewPosition(int current, int total) {
+    if (identical(this, UiTranslations.fr)) return "Révision : question $current sur $total";
+    if (identical(this, UiTranslations.it)) return "Revisione: domanda $current di $total";
+    return "Überprüfung: Frage $current von $total";
+  }
+
+  String get releaseReturnResult {
+    if (identical(this, UiTranslations.fr)) return "Retour au résultat";
+    if (identical(this, UiTranslations.it)) return "Torna al risultato";
+    return "Zum Ergebnis";
+  }
+
+  String get releaseUnansweredZero {
+    if (identical(this, UiTranslations.fr)) return "Cette question est restée sans réponse (0 point).";
+    if (identical(this, UiTranslations.it)) return "Nessuna risposta a questa domanda (0 punti).";
+    return "Diese Frage wurde nicht beantwortet (0 Punkte).";
+  }
+
+  String get releasePreviousShort {
+    if (identical(this, UiTranslations.fr)) return "Précédent";
+    if (identical(this, UiTranslations.it)) return "Precedente";
+    return "Vorherige";
+  }
+
+  String get releaseNextShort {
+    if (identical(this, UiTranslations.fr)) return "Suivant";
+    if (identical(this, UiTranslations.it)) return "Successiva";
+    return "Nächste";
+  }
+
+  String get releaseDoneShort {
+    if (identical(this, UiTranslations.fr)) return "Terminé";
+    if (identical(this, UiTranslations.it)) return "Fine";
+    return "Fertig";
+  }
+
+}

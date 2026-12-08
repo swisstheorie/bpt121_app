@@ -944,7 +944,7 @@ class _ExamScreenState extends State<ExamScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$answeredCount von ${_questions.length} beantwortet · $unansweredCount offen',
+                          ui.releaseAnsweredSummary(answeredCount, _questions.length, unansweredCount),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -1106,8 +1106,8 @@ class _ExamScreenState extends State<ExamScreen> {
                     ),
                   ),
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text(
-                    'Zurück zur Übersicht',
+                  child: Text(
+                    ui.releaseBackOverview,
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -1314,7 +1314,7 @@ class _ExamScreenState extends State<ExamScreen> {
         child: Text(
           _currentIndex + 1 < _questions.length
               ? ui.btnNext
-              : 'Ergebnis anzeigen',
+              : ui.releaseShowResult,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
       ),
@@ -1348,7 +1348,7 @@ class _ExamScreenState extends State<ExamScreen> {
               ),
               const SizedBox(width: 8),
               Text(
-                'Erklärung & Rechtsgrundlage',
+                ui.releaseExplanationLegal,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -1606,7 +1606,7 @@ class _ExamScreenState extends State<ExamScreen> {
 
             // Status Headline
             Text(
-              isPassed ? 'Bestanden!' : ui.failed,
+              isPassed ? ui.releasePassedTitle : ui.failed,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -1656,7 +1656,7 @@ class _ExamScreenState extends State<ExamScreen> {
             Text(
               isPassed
                   ? (total == ExamConfig.fullExamQuestionCount
-                        ? 'Herzlichen Glückwunsch! Sie haben mit $correctCount von 30 Richtigen den offiziellen Schweizer Standard bestanden.'
+                        ? ui.releaseOfficialPassed(correctCount)
                         : ui.resultPassSub)
                   : (total == ExamConfig.fullExamQuestionCount
                         ? ui.resultFailSub
@@ -2004,7 +2004,7 @@ class _ExamScreenState extends State<ExamScreen> {
             children: [
               Flexible(
                 child: Text(
-                  'Überprüfung: Frage ${_currentIndex + 1} von ${_questions.length}',
+                  ui.releaseReviewPosition(_currentIndex + 1, _questions.length),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -2016,7 +2016,7 @@ class _ExamScreenState extends State<ExamScreen> {
               TextButton(
                 onPressed: () => setState(() => _isReviewMode = false),
                 child: Text(
-                  'Zum Ergebnis',
+                  ui.releaseReturnResult,
                   style: TextStyle(
                     color: colors.readableGold,
                     fontWeight: FontWeight.bold,
@@ -2173,7 +2173,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Diese Frage wurde nicht beantwortet (0 Punkte).',
+                    ui.releaseUnansweredZero,
                     style: TextStyle(fontSize: 12, color: colors.textSecondary),
                   ),
                 ],
@@ -2196,7 +2196,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       ? () => setState(() => _currentIndex--)
                       : null,
                   child: Text(
-                    'Vorherige',
+                    ui.releasePreviousShort,
                     style: TextStyle(color: colors.textPrimary),
                   ),
                 ),
@@ -2213,8 +2213,8 @@ class _ExamScreenState extends State<ExamScreen> {
                       : () => setState(() => _isReviewMode = false),
                   child: Text(
                     _currentIndex + 1 < _questions.length
-                        ? 'Nächste'
-                        : 'Fertig',
+                        ? ui.releaseNextShort
+                        : ui.releaseDoneShort,
                   ),
                 ),
               ),
