@@ -1,9 +1,11 @@
 import "widgets/app_update_card.dart";
 import "widgets/update_announcement_card.dart";
+
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'config/exam_config.dart';
 import 'models/exam_result.dart';
 import 'models/question.dart';
@@ -19,8 +21,11 @@ String appVersionLabel = "—";
 Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  GoogleFonts.config.allowRuntimeFetching = false;
   try {
-    final info = await PackageInfo.fromPlatform();
+    final info = await PackageInfo.fromPlatform().timeout(
+      const Duration(seconds: 3),
+    );
     appVersionLabel = "${info.version} (Build ${info.buildNumber})";
   } catch (_) {
     appVersionLabel = "—";
@@ -36,8 +41,7 @@ enum AppLanguage {
     flag: '🇨🇭 DE',
     title: 'BPT 121 Prüfungstrainer',
     subtitle: 'Schweizer Taxiprüfung (ARV 2)',
-    description:
-        'Bereiten Sie sich effizient auf die Schweizer BPT 121 Theorieprüfung vor (gewerbsmässiger Personentransport).',
+    description: 'Bereiten Sie sich effizient auf die Schweizer BPT 121 Theorieprüfung vor (gewerbsmässiger Personentransport).',
     selectLanguage: 'Sprache wählen',
     startExam: 'Prüfung starten',
     featuresTitle: 'Prüfungsbereiche',
@@ -45,8 +49,7 @@ enum AppLanguage {
     feature2: 'Signale & Verkehrsregeln',
     feature3: 'Fahrzeugtechnik & Sicherheit',
     comingSoonTitle: 'Bereit für die Vorbereitung!',
-    comingSoonMessage:
-        'Die Fragenbank wird geladen. Im nächsten Schritt fügen wir die ersten Übungsfragen hinzu.',
+    comingSoonMessage: 'Die Fragenbank wird geladen. Im nächsten Schritt fügen wir die ersten Übungsfragen hinzu.',
     close: 'Schliessen',
     lastExamTitle: 'Letztes Ergebnis',
   ),
@@ -56,8 +59,7 @@ enum AppLanguage {
     flag: '🇨🇭 FR',
     title: 'Entraîneur BPT 121',
     subtitle: 'Examen de taxi suisse (OTR 2)',
-    description:
-        'Préparez-vous efficacement à l\'examen théorique suisse BPT 121 (transport professionnel de personnes).',
+    description: 'Préparez-vous efficacement à l\'examen théorique suisse BPT 121 (transport professionnel de personnes).',
     selectLanguage: 'Choisir la langue',
     startExam: "Commencer l'examen",
     featuresTitle: "Thèmes d'examen",
@@ -65,8 +67,7 @@ enum AppLanguage {
     feature2: 'Signaux et règles de circulation',
     feature3: 'Technique du véhicule et sécurité',
     comingSoonTitle: 'Prêt pour la préparation !',
-    comingSoonMessage:
-        'La banque de questions se prépare. Nous ajouterons les premières questions lors de la prochaine étape.',
+    comingSoonMessage: 'La banque de questions se prépare. Nous ajouterons les premières questions lors de la prochaine étape.',
     close: 'Fermer',
     lastExamTitle: 'Dernier résultat',
   ),
@@ -76,8 +77,7 @@ enum AppLanguage {
     flag: '🇨🇭 IT',
     title: 'Allenatore BPT 121',
     subtitle: 'Esame di taxi svizzero (OLR 2)',
-    description:
-        'Preparati in modo efficiente all\'esame teorico svizzero BPT 121 (trasporto professionale di persone).',
+    description: 'Preparati in modo efficiente all\'esame teorico svizzero BPT 121 (trasporto professionale di persone).',
     selectLanguage: 'Scegli la lingua',
     startExam: "Inizia l'esame",
     featuresTitle: "Argomenti d'esame",
@@ -85,8 +85,7 @@ enum AppLanguage {
     feature2: 'Segnali e regole di circolazione',
     feature3: 'Tecnica del veicolo e sicurezza',
     comingSoonTitle: 'Pronto per la preparazione!',
-    comingSoonMessage:
-        'La banca dati delle domande è in arrivo. Al prossimo passo aggiungeremo le prime domande di prova.',
+    comingSoonMessage: 'La banca dati delle domande è in arrivo. Al prossimo passo aggiungeremo le prime domande di prova.',
     close: 'Chiudi',
     lastExamTitle: 'Ultimo risultato',
   );
@@ -139,10 +138,7 @@ enum AppLanguage {
 class InitialLanguageScreen extends StatefulWidget {
   final ValueChanged<AppLanguage> onLanguageSelected;
 
-  const InitialLanguageScreen({
-    super.key,
-    required this.onLanguageSelected,
-  });
+  const InitialLanguageScreen({super.key, required this.onLanguageSelected});
 
   @override
   State<InitialLanguageScreen> createState() => _InitialLanguageScreenState();
@@ -198,24 +194,7 @@ class _InitialLanguageScreenState extends State<InitialLanguageScreen> {
             children: [
               const SizedBox(height: 12),
 
-              // Header icon & branding
-              Center(
-                child: Container(
-                  width: 68,
-                  height: 68,
-                  decoration: BoxDecoration(
-                    color: colors.cardBackground,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: colors.mutedBorder, width: 0.8),
-                  ),
-                  child: Icon(
-                    Icons.local_taxi_rounded,
-                    color: colors.premiumBlue,
-                    size: 34,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
+              // Language screen branding
               Text(
                 'SWISS BPT 121',
                 textAlign: TextAlign.center,
@@ -263,12 +242,19 @@ class _InitialLanguageScreenState extends State<InitialLanguageScreen> {
                       },
                       borderRadius: BorderRadius.circular(16),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 16,
+                        ),
                         decoration: BoxDecoration(
-                          color: isSelected ? colors.elevatedSurface : colors.cardBackground,
+                          color: isSelected
+                              ? colors.elevatedSurface
+                              : colors.cardBackground,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: isSelected ? colors.premiumBlue : colors.mutedBorder,
+                            color: isSelected
+                                ? colors.premiumBlue
+                                : colors.mutedBorder,
                             width: isSelected ? 1.8 : 0.8,
                           ),
                         ),
@@ -276,7 +262,10 @@ class _InitialLanguageScreenState extends State<InitialLanguageScreen> {
                           children: [
                             Text(
                               lang.flag,
-                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
@@ -288,7 +277,9 @@ class _InitialLanguageScreenState extends State<InitialLanguageScreen> {
                                     style: TextStyle(
                                       color: colors.primaryText,
                                       fontSize: 16,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                                      fontWeight: isSelected
+                                          ? FontWeight.bold
+                                          : FontWeight.w600,
                                     ),
                                   ),
                                   const SizedBox(height: 3),
@@ -306,7 +297,9 @@ class _InitialLanguageScreenState extends State<InitialLanguageScreen> {
                               isSelected
                                   ? Icons.check_circle_rounded
                                   : Icons.radio_button_unchecked_rounded,
-                              color: isSelected ? colors.premiumBlue : colors.mutedBorder,
+                              color: isSelected
+                                  ? colors.premiumBlue
+                                  : colors.mutedBorder,
                               size: 22,
                             ),
                           ],
@@ -374,8 +367,8 @@ class _Bpt121AppState extends State<Bpt121App> {
     final mode = themeStr == 'light'
         ? ThemeMode.light
         : themeStr == 'dark'
-            ? ThemeMode.dark
-            : ThemeMode.system;
+        ? ThemeMode.dark
+        : ThemeMode.system;
 
     if (Uri.base.queryParameters['screen'] != null) {
       await StorageService.markExamDisclaimerSeen();
@@ -409,12 +402,10 @@ class _Bpt121AppState extends State<Bpt121App> {
     final str = mode == ThemeMode.light
         ? 'light'
         : mode == ThemeMode.dark
-            ? 'dark'
-            : 'system';
+        ? 'dark'
+        : 'system';
     await StorageService.setThemeMode(str);
   }
-
-
 
   static ThemeData get _darkTheme {
     return ThemeData(
@@ -506,7 +497,7 @@ class _Bpt121AppState extends State<Bpt121App> {
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: Color(0xFFFFFFFF),
-        selectedItemColor: Color(0xFFFFB800),
+        selectedItemColor: Color(0xFF805500),
         unselectedItemColor: Color(0xFF656D76),
         type: BottomNavigationBarType.fixed,
         elevation: 8,
@@ -549,7 +540,10 @@ class _Bpt121AppState extends State<Bpt121App> {
             size: Size(logicalWidth, logicalHeight),
             devicePixelRatio: targetWidth / logicalWidth,
             padding: EdgeInsets.only(top: topPadding, bottom: bottomPadding),
-            viewPadding: EdgeInsets.only(top: topPadding, bottom: bottomPadding),
+            viewPadding: EdgeInsets.only(
+              top: topPadding,
+              bottom: bottomPadding,
+            ),
           ),
           child: SizedBox(
             width: targetWidth,
@@ -573,35 +567,37 @@ class _Bpt121AppState extends State<Bpt121App> {
               ),
             )
           : Uri.base.queryParameters['screen'] == 'quiz'
-              ? ExamScreen(
-                  language: 'de',
-                  mode: ExamMode.standard,
-                  customQuestions: QuestionService.getPreviewQuestions(language: 'de'),
-                  initialSelectedAnswerIndex: 1,
-                  initialIsAnswerChecked: true,
-                )
-              : Uri.base.queryParameters['screen'] == 'home'
-                  ? Bpt121HomeScreen(
-                      initialLanguage: AppLanguage.fromCode(_savedLanguageCode ?? 'de'),
-                      themeMode: _themeMode,
-                      onThemeModeChanged: _onThemeModeChanged,
-                    )
-                  : _savedLanguageCode == null
-                      ? InitialLanguageScreen(
-                          onLanguageSelected: (lang) async {
-                            await StorageService.saveSelectedLanguage(lang.code);
-                            if (mounted) {
-                              setState(() {
-                                _savedLanguageCode = lang.code;
-                              });
-                            }
-                          },
-                        )
-                      : Bpt121HomeScreen(
-                          initialLanguage: AppLanguage.fromCode(_savedLanguageCode ?? 'de'),
-                          themeMode: _themeMode,
-                          onThemeModeChanged: _onThemeModeChanged,
-                        ),
+          ? ExamScreen(
+              language: 'de',
+              mode: ExamMode.standard,
+              customQuestions: QuestionService.getPreviewQuestions(
+                language: 'de',
+              ),
+              initialSelectedAnswerIndex: 1,
+              initialIsAnswerChecked: true,
+            )
+          : Uri.base.queryParameters['screen'] == 'home'
+          ? Bpt121HomeScreen(
+              initialLanguage: AppLanguage.fromCode(_savedLanguageCode ?? 'de'),
+              themeMode: _themeMode,
+              onThemeModeChanged: _onThemeModeChanged,
+            )
+          : _savedLanguageCode == null
+          ? InitialLanguageScreen(
+              onLanguageSelected: (lang) async {
+                await StorageService.saveSelectedLanguage(lang.code);
+                if (mounted) {
+                  setState(() {
+                    _savedLanguageCode = lang.code;
+                  });
+                }
+              },
+            )
+          : Bpt121HomeScreen(
+              initialLanguage: AppLanguage.fromCode(_savedLanguageCode ?? 'de'),
+              themeMode: _themeMode,
+              onThemeModeChanged: _onThemeModeChanged,
+            ),
     );
   }
 }
@@ -652,7 +648,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           });
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('✨ Vollversion erfolgreich freigeschaltet!'),
+              content: Text(ui.localizedPurchaseSuccess),
               backgroundColor: colors.alpineJade,
               duration: const Duration(seconds: 3),
             ),
@@ -663,7 +659,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Kauf nicht abgeschlossen: $err'),
+              content: Text(ui.releaseStoreError),
               backgroundColor: colors.coralRed,
               duration: const Duration(seconds: 4),
             ),
@@ -706,8 +702,8 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     final mode = themeStr == 'light'
         ? ThemeMode.light
         : themeStr == 'dark'
-            ? ThemeMode.dark
-            : ThemeMode.system;
+        ? ThemeMode.dark
+        : ThemeMode.system;
 
     if (mounted) {
       setState(() {
@@ -738,8 +734,8 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     final str = mode == ThemeMode.light
         ? 'light'
         : mode == ThemeMode.dark
-            ? 'dark'
-            : 'system';
+        ? 'dark'
+        : 'system';
     await StorageService.setThemeMode(str);
     widget.onThemeModeChanged?.call(mode);
   }
@@ -779,7 +775,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       color: colors.gold.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(Icons.workspace_premium_rounded, color: colors.gold, size: 26),
+                    child: Icon(
+                      Icons.workspace_premium_rounded,
+                      color: colors.gold,
+                      size: 26,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -791,7 +791,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: colors.accentGold,
+                            color: colors.readableGold,
                           ),
                         ),
                         const SizedBox(height: 3),
@@ -809,7 +809,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: colors.gold,
+                            color: colors.readableGold,
                           ),
                         ),
                       ],
@@ -827,7 +827,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               _buildPaywallFeature(
                 Icons.shuffle_rounded,
                 ui.paywallFeature2Title,
-                'Unbegrenzte Zufallsprüfungen mit realem 45-Minuten-Timer.',
+                ui.releaseTimerDescription,
               ),
               const SizedBox(height: 12),
               _buildPaywallFeature(
@@ -841,7 +841,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   backgroundColor: colors.gold,
                   foregroundColor: const Color(0xFF0C131F),
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: () async {
                   await PurchaseService().buyFullAccess();
@@ -932,9 +934,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     );
   }
 
-
   Future<void> _handleStartTopicMistakesExam(
-      QuestionTopic topic, List<Question> wrongQuestions) async {
+    QuestionTopic topic,
+    List<Question> wrongQuestions,
+  ) async {
     if (!_isPremium) {
       _showPaywallModal();
       return;
@@ -945,7 +948,8 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           language: _selectedLanguage.code,
           mode: ExamMode.mistakes,
           customQuestions: wrongQuestions,
-          customTitle: '${topic.getTitle(_selectedLanguage.code)} – ${ui.practiceMistakes}',
+          customTitle:
+              '${topic.getTitle(_selectedLanguage.code)} – ${ui.practiceMistakes}',
         ),
       ),
     );
@@ -986,8 +990,12 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Offizielle Vollprüfung',
-                  style: TextStyle(color: colors.primaryText, fontSize: 18, fontWeight: FontWeight.bold),
+                  ui.releaseFullExam,
+                  style: TextStyle(
+                    color: colors.primaryText,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],
@@ -997,15 +1005,22 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Für die offizielle 30-Fragen Prüfungssimulation (45 Minuten, Bestehensgrenze mind. 27 Richtige nach Schweizer ARV 2 / ASA Standard) sind mindestens 30 unterschiedliche Fragen erforderlich.\n\nAktuell sind $available verifizierte Fragen im Übungspool hinterlegt. Fragen werden nicht künstlich dupliziert, um die Ausbildungsqualität zu wahren.',
-                style: TextStyle(color: colors.secondaryText, fontSize: 13, height: 1.45),
+                ui.releaseInsufficientPool(available),
+                style: TextStyle(
+                  color: colors.secondaryText,
+                  fontSize: 13,
+                  height: 1.45,
+                ),
               ),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('Schliessen', style: TextStyle(color: colors.secondaryText)),
+              child: Text(
+                ui.releaseCloseAction,
+                style: TextStyle(color: colors.secondaryText),
+              ),
             ),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -1016,7 +1031,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 Navigator.of(ctx).pop();
                 _handleStartSimulationExam();
               },
-              child: const Text('Kompaktes Training starten', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Kompaktes Training starten',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ],
         ),
@@ -1061,12 +1079,16 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 color: colors.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.info_outline_rounded, color: colors.gold, size: 20),
+              child: Icon(
+                Icons.info_outline_rounded,
+                color: colors.gold,
+                size: 20,
+              ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Text(
-                'Offizielle Prüfungsregeln',
+                ui.releaseExamRules,
                 style: TextStyle(
                   color: colors.primaryText,
                   fontSize: 17,
@@ -1075,7 +1097,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               ),
             ),
             IconButton(
-              icon: Icon(Icons.close_rounded, color: colors.secondaryText, size: 20),
+              icon: Icon(
+                Icons.close_rounded,
+                color: colors.secondaryText,
+                size: 20,
+              ),
               onPressed: () => Navigator.of(ctx).pop(),
             ),
           ],
@@ -1085,32 +1111,36 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Theorieprüfung für den gewerbsmässigen Personentransport nach Schweizer ARV 2 / asa Standard:',
-              style: TextStyle(color: colors.secondaryText, fontSize: 13, height: 1.4),
+              ui.releaseOfficialExamIntro,
+              style: TextStyle(
+                color: colors.secondaryText,
+                fontSize: 13,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: 14),
             _buildDialogRuleRow(
               Icons.format_list_numbered_rounded,
-              '30 Fragen (A, B, C)',
+              ui.releaseThirtyQuestions,
               'Proportionale Verteilung über alle 6 gesetzlichen ARV 2 Themengebiete.',
             ),
             const SizedBox(height: 10),
             _buildDialogRuleRow(
               Icons.timer_outlined,
-              '45 Minuten Prüfungszeit',
+              ui.releaseExamDuration,
               'Echtes Zeitlimit mit Countdown. Automatische Abgabe nach Ablauf.',
             ),
             const SizedBox(height: 10),
             _buildDialogRuleRow(
               Icons.verified_user_outlined,
-              'Max. 3 Fehler erlaubt',
-              'Mindestens 27 von 30 Fragen müssen für das offizielle Bestehen richtig sein (90%).',
+              ui.releaseMaximumErrors,
+              ui.releasePassingScore,
             ),
             const SizedBox(height: 10),
             _buildDialogRuleRow(
               Icons.shield_outlined,
               'Simulation ohne Soforthilfe',
-              'Keine Anzeige von Lösungen während des Tests. Fragen können vor Abgabe überprüft werden.',
+              ui.releaseSimulationReview,
             ),
           ],
         ),
@@ -1121,10 +1151,15 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               style: FilledButton.styleFrom(
                 backgroundColor: colors.gold,
                 foregroundColor: const Color(0xFF0C131F),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('Verstanden', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Verstanden',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ),
         ],
@@ -1216,9 +1251,12 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     );
   }
 
-
-  Future<void> _handleStartTopicExam(QuestionTopic topic, {List<Question>? customQuestions}) async {
-    final questions = customQuestions ??
+  Future<void> _handleStartTopicExam(
+    QuestionTopic topic, {
+    List<Question>? customQuestions,
+  }) async {
+    final questions =
+        customQuestions ??
         QuestionService.getAccessibleQuestionsByTopic(
           topic.id,
           language: _selectedLanguage.code,
@@ -1256,22 +1294,32 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: colors.cardBackground,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Row(
             children: [
-              Icon(Icons.verified_rounded, color: colors.successGreen, size: 26),
-              const SizedBox(width: 10),
+              Icon(
+                Icons.verified_rounded,
+                color: colors.successGreen,
+                size: 26,
+              ),
+              SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Keine offenen ${ui.countMistakes}',
+                  ui.releaseNoOpenMistakes,
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
           content: Text(
-            'Keine offenen Fehler – Perfekt vorbereitet!\n\nAktuell sind alle geübten Fragen fehlerfrei beantwortet. Wiederholen Sie Prüfungen oder trainieren Sie Themengebiete, um Ihr Wissen weiter zu festigen.',
-            style: TextStyle(fontSize: 13.5, color: colors.secondaryText, height: 1.45),
+            ui.releaseMainEmptyMistakes,
+            style: TextStyle(
+              fontSize: 13.5,
+              color: colors.secondaryText,
+              height: 1.45,
+            ),
           ),
           actions: [
             FilledButton(
@@ -1304,22 +1352,28 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         context: context,
         builder: (ctx) => AlertDialog(
           backgroundColor: colors.cardBackground,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Row(
             children: [
               Icon(Icons.star_rounded, color: colors.accentGold, size: 26),
-              const SizedBox(width: 10),
-              const Expanded(
+              SizedBox(width: 10),
+              Expanded(
                 child: Text(
-                  'Keine Favoriten markiert',
+                  ui.releaseNoFavorites,
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
           content: Text(
-            'Noch keine Favoriten gespeichert. Tippen Sie während einer Übung oder Probeprüfung auf das Stern-Symbol, um anspruchsvolle Fragen hier für gezieltes Wiederholen abzulegen.',
-            style: TextStyle(fontSize: 13.5, color: colors.secondaryText, height: 1.45),
+            ui.releaseMainEmptyFavorites,
+            style: TextStyle(
+              fontSize: 13.5,
+              color: colors.secondaryText,
+              height: 1.45,
+            ),
           ),
           actions: [
             FilledButton(
@@ -1346,21 +1400,15 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     _loadResults();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: _buildCurrentTab(),
-      ),
+      body: SafeArea(child: _buildCurrentTab()),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: colors.surfaceContainerLow,
           border: Border(
-            top: BorderSide(
-              color: colors.mutedBorder,
-              width: 0.8,
-            ),
+            top: BorderSide(color: colors.mutedBorder, width: 0.8),
           ),
         ),
         child: BottomNavigationBar(
@@ -1438,10 +1486,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           _buildHeroExamMasterCard(lang),
           AppUpdateCard(language: lang.code),
           const SizedBox(height: 12),
-          UpdateAnnouncementCard(
-            language: lang.code,
-            premium: _isPremium,
-          ),
+          UpdateAnnouncementCard(language: lang.code, premium: _isPremium),
 
           const SizedBox(height: 12),
 
@@ -1455,7 +1500,6 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     );
   }
 
-
   // ─── Top Freemium Status Banner ───────────────────────────────
   Widget _buildTopFreemiumBanner() {
     if (_isPremium) {
@@ -1467,7 +1511,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
       decoration: BoxDecoration(
         color: colors.cardBg,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colors.accentGold.withValues(alpha: 0.6), width: 1.2),
+        border: Border.all(
+          color: colors.accentGold.withValues(alpha: 0.6),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
             color: colors.accentGold.withValues(alpha: 0.08),
@@ -1488,7 +1535,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 decoration: BoxDecoration(
                   color: colors.accentGold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: colors.accentGold.withValues(alpha: 0.5), width: 0.8),
+                  border: Border.all(
+                    color: colors.accentGold.withValues(alpha: 0.5),
+                    width: 0.8,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1507,19 +1557,23 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(ui.campaignTitle,
-                            style: TextStyle(fontSize: 11,
+                          Text(
+                            ui.campaignTitle,
+                            style: TextStyle(
+                              fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: colors.accentGold)),
-                    Text(
-                      ui.freemiumPill,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.4,
-                        color: colors.accentGold,
-                      ),
-                    ),
+                              color: colors.readableGold,
+                            ),
+                          ),
+                          Text(
+                            ui.freemiumPill,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.4,
+                              color: colors.readableGold,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -1538,7 +1592,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   color: colors.accentGold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(Icons.lock_clock_rounded, color: colors.accentGold, size: 22),
+                child: Icon(
+                  Icons.lock_clock_rounded,
+                  color: colors.accentGold,
+                  size: 22,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1574,18 +1632,24 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               backgroundColor: const Color(0xFF141923),
               foregroundColor: colors.accentGold,
               side: BorderSide(color: colors.accentGold, width: 1.2),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               minimumSize: const Size.fromHeight(44),
             ),
             onPressed: _showPaywallModal,
-            icon: Icon(Icons.lock_open_rounded, size: 16, color: colors.accentGold),
+            icon: Icon(
+              Icons.lock_open_rounded,
+              size: 16,
+              color: colors.accentGold,
+            ),
             label: Text(
               ui.freemiumBtn,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
-                color: colors.accentGold,
+                color: colors.readableGold,
               ),
             ),
           ),
@@ -1624,7 +1688,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 color: colors.surface,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.verified_user_rounded, color: colors.primaryAccent, size: 22),
+              child: Icon(
+                Icons.verified_user_rounded,
+                color: colors.primaryAccent,
+                size: 22,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -1639,7 +1707,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             ),
             if (!isFirstLaunch)
               IconButton(
-                icon: Icon(Icons.close_rounded, color: colors.textSecondary, size: 20),
+                icon: Icon(
+                  Icons.close_rounded,
+                  color: colors.textSecondary,
+                  size: 20,
+                ),
                 onPressed: () => Navigator.of(ctx).pop(),
               ),
           ],
@@ -1650,7 +1722,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: colors.gold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(6),
@@ -1661,11 +1736,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
-                    color: colors.gold,
+                    color: colors.readableGold,
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Text(
                 ui.disclaimerP1,
                 style: TextStyle(
@@ -1675,9 +1750,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   height: 1.4,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
-                'Hinweis zur Fragenauthentizität:\nDie Vereinigung der Strassenverkehrsämter (asa) sowie die kantonalen Behörden veröffentlichen die amtlichen Original-Prüfungsfragen grundsätzlich nicht.',
+                ui.releaseAuthenticityNotice,
                 style: TextStyle(
                   color: colors.textSecondary,
                   fontSize: 12.5,
@@ -1704,7 +1779,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               style: FilledButton.styleFrom(
                 backgroundColor: colors.gold,
                 foregroundColor: const Color(0xFF0C131F),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onPressed: () async {
                 Navigator.of(ctx).pop();
@@ -1713,8 +1790,13 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 }
               },
               child: Text(
-                isFirstLaunch ? ui.btnUnderstandContinue : 'Schliessen',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                isFirstLaunch
+                    ? ui.btnUnderstandContinue
+                    : ui.releaseCloseAction,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 14,
+                ),
               ),
             ),
           ),
@@ -1722,6 +1804,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
       ),
     );
   }
+
   // ─── 1. Top Bar ───────────────────────────────────────────────
   Widget _buildTopBar(AppLanguage lang) {
     return Row(
@@ -1781,12 +1864,17 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 1.5,
+                          ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFB800).withValues(alpha: 0.15),
+                            color: const Color(0xFFFFB800)
+                                .withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
-                              color: const Color(0xFFFFB800).withValues(alpha: 0.6),
+                              color: const Color(0xFFFFB800)
+                                  .withValues(alpha: 0.6),
                               width: 0.8,
                             ),
                           ),
@@ -1814,7 +1902,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           decoration: BoxDecoration(
             color: colors.surfaceContainerHigh,
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: colors.gold.withValues(alpha: 0.6), width: 1.0),
+            border: Border.all(
+              color: colors.gold.withValues(alpha: 0.6),
+              width: 1.0,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1824,7 +1915,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               Text(
                 lang.code.toUpperCase(),
                 style: TextStyle(
-                  color: colors.gold,
+                  color: colors.readableGold,
                   fontWeight: FontWeight.bold,
                   fontSize: 11.5,
                   letterSpacing: 0.5,
@@ -1848,7 +1939,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           decoration: BoxDecoration(
             color: colors.surfaceContainerHigh,
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: colors.gold.withValues(alpha: 0.6), width: 1.2),
+            border: Border.all(
+              color: colors.gold.withValues(alpha: 0.6),
+              width: 1.2,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1869,7 +1963,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     fontSize: 11.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,
-                    color: colors.gold,
+                    color: colors.readableGold,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -1911,14 +2005,17 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         : 0;
 
     final avgPercentage = hasResults
-        ? (_allResults.map((r) => r.percentage).reduce((a, b) => a + b) / _allResults.length).round()
+        ? (_allResults.map((r) => r.percentage).reduce((a, b) => a + b) /
+                  _allResults.length)
+              .round()
         : null;
 
     final lastScore = _lastResult != null
         ? '${_lastResult!.correctCount}/${_lastResult!.totalQuestions}'
         : null;
 
-    final readinessPercentage = _lastResult?.percentage ?? (hasResults ? avgPercentage : 0);
+    final readinessPercentage =
+        _lastResult?.percentage ?? (hasResults ? avgPercentage : 0);
 
     return Container(
       decoration: BoxDecoration(
@@ -2020,7 +2117,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       width: 6,
                       height: 6,
                       decoration: BoxDecoration(
-                        color: hasResults ? colors.alpineJade : colors.secondaryText,
+                        color: hasResults
+                            ? colors.alpineJade
+                            : colors.secondaryText,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -2033,7 +2132,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         fontSize: 9.5,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.3,
-                        color: hasResults ? colors.alpineJade : colors.secondaryText,
+                        color: hasResults
+                            ? colors.alpineJade
+                            : colors.secondaryText,
                       ),
                     ),
                   ],
@@ -2049,7 +2150,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
             decoration: BoxDecoration(
               color: colors.surfaceContainerLow,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colors.mutedBorder.withValues(alpha: 0.5), width: 0.8),
+              border: Border.all(
+                color: colors.mutedBorder.withValues(alpha: 0.5),
+                width: 0.8,
+              ),
             ),
             child: Row(
               children: [
@@ -2089,7 +2193,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: avgPercentage != null ? colors.gold : colors.secondaryText,
+                          color: avgPercentage != null
+                              ? colors.gold
+                              : colors.secondaryText,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -2117,7 +2223,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: lastScore != null ? colors.alpineJade : colors.secondaryText,
+                          color: lastScore != null
+                              ? colors.alpineJade
+                              : colors.secondaryText,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -2154,7 +2262,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: colors.gold,
+                  color: colors.readableGold,
                 ),
               ),
             ],
@@ -2361,8 +2469,6 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     );
   }
 
-
-
   // ==========================================
   // TAB 1: LERNEN (LEARNING & DRILLS)
   // ==========================================
@@ -2398,7 +2504,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.6,
-                    color: colors.gold,
+                    color: colors.readableGold,
                   ),
                 ),
               ),
@@ -2422,7 +2528,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               decoration: BoxDecoration(
                 color: colors.cardBackground,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.accentGold.withValues(alpha: 0.5), width: 1),
+                border: Border.all(
+                  color: colors.accentGold.withValues(alpha: 0.5),
+                  width: 1,
+                ),
               ),
               child: Row(
                 children: [
@@ -2432,7 +2541,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       color: colors.accentGold.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.lock_rounded, color: colors.accentGold, size: 20),
+                    child: Icon(
+                      Icons.lock_rounded,
+                      color: colors.accentGold,
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -2450,7 +2563,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                         SizedBox(height: 2),
                         Text(
                           ui.learnBannerSub,
-                          style: TextStyle(fontSize: 11, color: colors.secondaryText),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: colors.secondaryText,
+                          ),
                         ),
                       ],
                     ),
@@ -2459,12 +2575,23 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     style: FilledButton.styleFrom(
                       backgroundColor: colors.gold,
                       foregroundColor: const Color(0xFF0C131F),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
                       visualDensity: VisualDensity.compact,
                     ),
                     onPressed: _showPaywallModal,
-                    child: Text(ui.unlockBtn, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    child: Text(
+                      ui.unlockBtn,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -2509,7 +2636,8 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   accentColor: _favoriteQuestionIds.isNotEmpty
                       ? colors.accentGold
                       : colors.secondaryText,
-                  badgeText: '${_favoriteQuestionIds.length} ${ui.countFavorites}',
+                  badgeText:
+                      '${_favoriteQuestionIds.length} ${ui.countFavorites}',
                   onTap: _handleStartFavoritesExam,
                 ),
               ),
@@ -2548,14 +2676,21 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               language: _selectedLanguage.code,
             );
             final total = topicQuestions.length;
-            final accessibleQuestions = QuestionService.getAccessibleQuestionsByTopic(
-              topic.id,
-              language: _selectedLanguage.code,
-              isPremium: _isPremium,
-            );
-            final seenInTopic = topicQuestions.where((q) => _seenQuestionIds.contains(q.id)).length;
-            final correctInTopic = topicQuestions.where((q) => _correctQuestionIds.contains(q.id)).length;
-            final wrongInTopic = topicQuestions.where((q) => _wrongQuestionIds.contains(q.id)).toList();
+            final accessibleQuestions =
+                QuestionService.getAccessibleQuestionsByTopic(
+                  topic.id,
+                  language: _selectedLanguage.code,
+                  isPremium: _isPremium,
+                );
+            final seenInTopic = topicQuestions
+                .where((q) => _seenQuestionIds.contains(q.id))
+                .length;
+            final correctInTopic = topicQuestions
+                .where((q) => _correctQuestionIds.contains(q.id))
+                .length;
+            final wrongInTopic = topicQuestions
+                .where((q) => _wrongQuestionIds.contains(q.id))
+                .toList();
 
             return Container(
               margin: const EdgeInsets.only(bottom: 14),
@@ -2567,7 +2702,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  onTap: () => _handleStartTopicExam(topic, customQuestions: accessibleQuestions),
+                  onTap: () => _handleStartTopicExam(
+                    topic,
+                    customQuestions: accessibleQuestions,
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -2582,7 +2720,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                               decoration: BoxDecoration(
                                 color: colors.elevatedSurface,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: colors.mutedBorder, width: 0.8),
+                                border: Border.all(
+                                  color: colors.mutedBorder,
+                                  width: 0.8,
+                                ),
                               ),
                               child: Icon(
                                 _getTopicIcon(topic.id),
@@ -2604,34 +2745,50 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                             const SizedBox(width: 8),
                             // Seen counter pill & locked indicator
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: colors.surfaceContainerHigh,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: colors.mutedBorder, width: 0.6),
+                                border: Border.all(
+                                  color: colors.mutedBorder,
+                                  width: 0.6,
+                                ),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   if (!_isPremium) ...[
-                                    Icon(Icons.lock_outline_rounded, size: 12, color: colors.gold),
+                                    Icon(
+                                      Icons.lock_outline_rounded,
+                                      size: 12,
+                                      color: colors.gold,
+                                    ),
                                     const SizedBox(width: 4),
                                     Text(
                                       '${accessibleQuestions.length} ${ui.freeBadgeLabel}',
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.bold,
-                                        color: colors.gold,
+                                        color: colors.readableGold,
                                       ),
                                     ),
-                                    Text(' · ', style: TextStyle(color: colors.secondaryText, fontSize: 11)),
+                                    Text(
+                                      ' · ',
+                                      style: TextStyle(
+                                        color: colors.secondaryText,
+                                        fontSize: 11,
+                                      ),
+                                    ),
                                   ],
                                   Text(
                                     '$seenInTopic / $total ${ui.seenLabel}',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: colors.gold,
+                                      color: colors.readableGold,
                                     ),
                                   ),
                                 ],
@@ -2660,19 +2817,30 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           children: [
                             // Green Badge (Richtig)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
-                                color: colors.alpineJade.withValues(alpha: 0.12),
+                                color: colors.alpineJade.withValues(
+                                  alpha: 0.12,
+                                ),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                  color: colors.alpineJade.withValues(alpha: 0.35),
+                                  color: colors.alpineJade.withValues(
+                                    alpha: 0.35,
+                                  ),
                                   width: 0.8,
                                 ),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.check_circle_rounded, size: 14, color: colors.alpineJade),
+                                  Icon(
+                                    Icons.check_circle_rounded,
+                                    size: 14,
+                                    color: colors.alpineJade,
+                                  ),
                                   const SizedBox(width: 5),
                                   Text(
                                     '$correctInTopic ${ui.correctBadge}',
@@ -2689,7 +2857,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
 
                             // Red Badge (Falsch)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: wrongInTopic.isNotEmpty
                                     ? colors.errorRed.withValues(alpha: 0.12)
@@ -2698,7 +2869,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                                 border: Border.all(
                                   color: wrongInTopic.isNotEmpty
                                       ? colors.errorRed.withValues(alpha: 0.35)
-                                      : colors.mutedBorder.withValues(alpha: 0.5),
+                                      : colors.mutedBorder.withValues(
+                                          alpha: 0.5,
+                                        ),
                                   width: 0.8,
                                 ),
                               ),
@@ -2728,7 +2901,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                             ),
 
                             const Spacer(),
-                            Icon(Icons.chevron_right_rounded, color: colors.secondaryText, size: 18),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              color: colors.secondaryText,
+                              size: 18,
+                            ),
                           ],
                         ),
 
@@ -2746,10 +2923,19 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                                backgroundColor: colors.errorRed.withValues(alpha: 0.08),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                  horizontal: 12,
+                                ),
+                                backgroundColor: colors.errorRed.withValues(
+                                  alpha: 0.08,
+                                ),
                               ),
-                              icon: Icon(Icons.replay_rounded, size: 15, color: colors.errorRed),
+                              icon: Icon(
+                                Icons.replay_rounded,
+                                size: 15,
+                                color: colors.errorRed,
+                              ),
                               label: Text(
                                 ui.practiceMistakesLabel(wrongInTopic.length),
                                 style: TextStyle(
@@ -2758,7 +2944,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                                   color: colors.errorRed,
                                 ),
                               ),
-                              onPressed: () => _handleStartTopicMistakesExam(topic, wrongInTopic),
+                              onPressed: () => _handleStartTopicMistakesExam(
+                                topic,
+                                wrongInTopic,
+                              ),
                             ),
                           ),
                         ],
@@ -2826,12 +3015,18 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       decoration: BoxDecoration(
                         color: colors.elevatedSurface,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: colors.mutedBorder, width: 0.8),
+                        border: Border.all(
+                          color: colors.mutedBorder,
+                          width: 0.8,
+                        ),
                       ),
                       child: Icon(icon, color: accentColor, size: 20),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: accentColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
@@ -2859,14 +3054,23 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 const SizedBox(height: 2),
                 Text(
                   count == 0
-                      ? ((title == 'Falsche Fragen' || title == ui.wrongQuestions) ? ui.perfectPrepared : ui.noQuestions)
+                      ? ((title == 'Falsche Fragen' ||
+                                title == ui.wrongQuestions)
+                            ? ui.perfectPrepared
+                            : ui.noQuestions)
                       : ui.repeatNow,
                   style: TextStyle(
                     fontSize: 11,
-                    color: count == 0 && (title == 'Falsche Fragen' || title == ui.wrongQuestions)
+                    color:
+                        count == 0 &&
+                            (title == 'Falsche Fragen' ||
+                                title == ui.wrongQuestions)
                         ? colors.successGreen
                         : colors.secondaryText,
-                    fontWeight: count == 0 && (title == 'Falsche Fragen' || title == ui.wrongQuestions)
+                    fontWeight:
+                        count == 0 &&
+                            (title == 'Falsche Fragen' ||
+                                title == ui.wrongQuestions)
                         ? FontWeight.w600
                         : FontWeight.normal,
                   ),
@@ -2981,11 +3185,19 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: _buildMetricTile(ui.statPassed, '$passedCount', colors.successGreen),
+          child: _buildMetricTile(
+            ui.statPassed,
+            '$passedCount',
+            colors.successGreen,
+          ),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: _buildMetricTile(ui.statSuccessRate, '$passRate%', colors.gold),
+          child: _buildMetricTile(
+            ui.statSuccessRate,
+            '$passRate%',
+            colors.gold,
+          ),
         ),
       ],
     );
@@ -3049,9 +3261,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                 result.isPassed
                     ? Icons.check_circle_outline_rounded
                     : Icons.highlight_off_rounded,
-                color: result.isPassed
-                    ? colors.successGreen
-                    : colors.errorRed,
+                color: result.isPassed ? colors.successGreen : colors.errorRed,
                 size: 20,
               ),
               const SizedBox(width: 12),
@@ -3069,10 +3279,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   const SizedBox(height: 2),
                   Text(
                     dateFormatted,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: colors.secondaryText,
-                    ),
+                    style: TextStyle(fontSize: 12, color: colors.secondaryText),
                   ),
                 ],
               ),
@@ -3091,9 +3298,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: result.isPassed
-                    ? colors.successGreen
-                    : colors.errorRed,
+                color: result.isPassed ? colors.successGreen : colors.errorRed,
               ),
             ),
           ),
@@ -3112,24 +3317,21 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           side: BorderSide(color: colors.borderSubtle, width: 0.8),
         ),
         title: Text(
-          'Lernstand wirklich zurücksetzen?',
+          ui.releaseResetTitle,
           style: TextStyle(
             color: colors.textPrimary,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
-          'Alle bisher gelösten Fragen und Statistiken werden unwiderruflich gelöscht.',
-          style: TextStyle(
-            color: colors.textSecondary,
-            fontSize: 14,
-          ),
+          ui.releaseResetWarning,
+          style: TextStyle(color: colors.textSecondary, fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: Text(
-              'Abbrechen',
+              ui.releaseCancelAction,
               style: TextStyle(color: colors.textSecondary),
             ),
           ),
@@ -3139,7 +3341,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Zurücksetzen'),
+            child: Text(ui.releaseResetAction),
           ),
         ],
       ),
@@ -3151,7 +3353,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Lernstand und Statistiken wurden zurückgesetzt.'),
+            content: Text(ui.releaseResetSuccess),
             backgroundColor: colors.coralRed,
             duration: const Duration(seconds: 3),
           ),
@@ -3184,7 +3386,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           children: [
             Icon(
               _isPremium ? Icons.verified_rounded : Icons.restore_rounded,
-              color: _isPremium ? colors.alpineJade : colors.accentGold,
+              color: _isPremium ? colors.alpineJade : colors.readableGold,
               size: 26,
             ),
             const SizedBox(width: 10),
@@ -3201,9 +3403,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
           ],
         ),
         content: Text(
-          _isPremium
-              ? 'Ihre BPT 121 Vollversion (CHF 15.00) ist aktiv. Alle 500 Übungsfragen und Funktionen stehen unbegrenzt zur Verfügung.'
-              : 'Es wurden keine früheren Einkäufe für Ihr Konto gefunden. Sie können alle 500 Fragen jederzeit für CHF 15.00 (Einmalkauf) freischalten.',
+          _isPremium ? ui.releaseRestoreActive : ui.releaseRestorePending,
           style: TextStyle(
             fontSize: 13.5,
             color: colors.secondaryText,
@@ -3217,7 +3417,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('OK', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: const Text(
+              'OK',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -3272,7 +3475,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(ui.localizedLegalClose, style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              ui.localizedLegalClose,
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -3327,7 +3533,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               foregroundColor: const Color(0xFF0C131F),
             ),
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text(ui.localizedLegalClose, style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(
+              ui.localizedLegalClose,
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
@@ -3401,14 +3610,19 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: _isPremium
                         ? colors.alpineJade.withValues(alpha: 0.15)
                         : colors.elevatedSurface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: _isPremium ? colors.alpineJade : colors.mutedBorder,
+                      color: _isPremium
+                          ? colors.alpineJade
+                          : colors.mutedBorder,
                       width: 0.8,
                     ),
                   ),
@@ -3417,7 +3631,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: _isPremium ? colors.alpineJade : colors.accentGold,
+                      color: _isPremium
+                          ? colors.alpineJade
+                          : colors.readableGold,
                     ),
                   ),
                 ),
@@ -3472,7 +3688,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: colors.accentGold,
+                                color: colors.readableGold,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -3490,7 +3706,7 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: colors.accentGold,
+                                color: colors.readableGold,
                               ),
                             ),
                           ],
@@ -3512,7 +3728,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     icon: Icon(Icons.check_circle_rounded, size: 18),
                     label: Text(
                       ui.unlockFullBtn,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -3525,7 +3744,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               decoration: BoxDecoration(
                 color: colors.successJade.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: colors.successJade.withValues(alpha: 0.4), width: 1.0),
+                border: Border.all(
+                  color: colors.successJade.withValues(alpha: 0.4),
+                  width: 1.0,
+                ),
               ),
               child: Row(
                 children: [
@@ -3535,7 +3757,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       color: colors.successJade.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.verified_rounded, size: 20, color: colors.successJade),
+                    child: Icon(
+                      Icons.verified_rounded,
+                      size: 20,
+                      color: colors.successJade,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -3618,7 +3844,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           Text(
                             _wrongQuestionIds.isEmpty
                                 ? ui.noMistakesRecorded
-                                : '${_wrongQuestionIds.length} Fragen zum Wiederholen',
+                                : ui.releaseWrongCount(
+                                    _wrongQuestionIds.length,
+                                  ),
                             style: TextStyle(
                               fontSize: 12,
                               color: colors.secondaryText,
@@ -3628,7 +3856,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       ),
                     ),
                     TextButton(
-                      onPressed: _wrongQuestionIds.isEmpty ? null : _handleStartMistakesExam,
+                      onPressed: _wrongQuestionIds.isEmpty
+                          ? null
+                          : _handleStartMistakesExam,
                       child: Text(ui.practiceBtn),
                     ),
                   ],
@@ -3664,7 +3894,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                           Text(
                             _favoriteQuestionIds.isEmpty
                                 ? ui.noFavoritesMarked
-                                : '${_favoriteQuestionIds.length} Fragen gespeichert',
+                                : ui.releaseFavoriteCount(
+                                    _favoriteQuestionIds.length,
+                                  ),
                             style: TextStyle(
                               fontSize: 12,
                               color: colors.secondaryText,
@@ -3674,7 +3906,9 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                       ),
                     ),
                     TextButton(
-                      onPressed: _favoriteQuestionIds.isEmpty ? null : _handleStartFavoritesExam,
+                      onPressed: _favoriteQuestionIds.isEmpty
+                          ? null
+                          : _handleStartFavoritesExam,
                       child: Text(ui.practiceBtn),
                     ),
                   ],
@@ -3769,25 +4003,38 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                     onTap: () => _onLanguageSelected(lang),
                     leading: Text(
                       lang.flag,
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
                     ),
                     title: Row(
                       children: [
                         Text(
                           lang.name,
                           style: TextStyle(
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                            color: isSelected ? colors.primaryText : colors.secondaryText,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.w500,
+                            color: isSelected
+                                ? colors.primaryText
+                                : colors.secondaryText,
                           ),
                         ),
                         if (availableTag != null) ...[
                           const SizedBox(width: 8),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: colors.elevatedSurface,
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: colors.mutedBorder, width: 0.6),
+                              border: Border.all(
+                                color: colors.mutedBorder,
+                                width: 0.6,
+                              ),
                             ),
                             child: Text(
                               availableTag,
@@ -3809,8 +4056,6 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               ),
             );
           }),
-
-
 
           const SizedBox(height: 24),
 
@@ -3858,7 +4103,8 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
                   Icons.verified_outlined,
                   ui.officialDisclaimer,
                   ui.disclaimerSub,
-                  onTap: () => _showOfficialExamDisclaimerDialog(isFirstLaunch: false),
+                  onTap: () =>
+                      _showOfficialExamDisclaimerDialog(isFirstLaunch: false),
                 ),
                 Divider(color: colors.elevatedSurface, height: 1),
                 _buildInfoTile(
@@ -3894,7 +4140,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             onPressed: _showRestorePurchasesDialog,
-            icon: Icon(Icons.restore_rounded, color: colors.secondaryText, size: 20),
+            icon: Icon(
+              Icons.restore_rounded,
+              color: colors.secondaryText,
+              size: 20,
+            ),
             label: Text(
               ui.restorePurchases,
               style: TextStyle(
@@ -3915,7 +4165,11 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             onPressed: _showResetLearningProgressDialog,
-            icon: Icon(Icons.delete_sweep_rounded, color: colors.coralRed, size: 20),
+            icon: Icon(
+              Icons.delete_sweep_rounded,
+              color: colors.coralRed,
+              size: 20,
+            ),
             label: Text(
               ui.resetProgress,
               style: TextStyle(
@@ -3988,7 +4242,12 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     );
   }
 
-  Widget _buildInfoTile(IconData icon, String title, String subtitle, {VoidCallback? onTap}) {
+  Widget _buildInfoTile(
+    IconData icon,
+    String title,
+    String subtitle, {
+    VoidCallback? onTap,
+  }) {
     return ListTile(
       dense: true,
       onTap: onTap,
@@ -4003,13 +4262,14 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
       ),
       subtitle: Text(
         subtitle,
-        style: TextStyle(
-          fontSize: 11.5,
-          color: colors.secondaryText,
-        ),
+        style: TextStyle(fontSize: 11.5, color: colors.secondaryText),
       ),
       trailing: onTap != null
-          ? Icon(Icons.chevron_right_rounded, size: 20, color: colors.secondaryText)
+          ? Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: colors.secondaryText,
+            )
           : null,
     );
   }

@@ -106,6 +106,7 @@ class AppThemeColors {
   Color get outline => border;
   Color get premiumBlue => primaryAccent;
   Color get gold => accentGold;
+  Color get readableGold => isDark ? accentGold : const Color(0xFF805500);
   Color get alpineJade => successJade;
   Color get premiumGreen => successJade;
   Color get successGreen => successJade;
@@ -126,9 +127,15 @@ class AppColors {
   static AppThemeColors of(BuildContext context) => AppThemeColors.of(context);
 
   // Core background and surface colors (Tonal Surface Engineering)
-  static const Color primaryBackground = Color(0xFF0C131F); // Canvas Base (#0c131f)
-  static const Color cardBackground = Color(0xFF19202C);    // Surface Layer 1 / Container (#19202c)
-  static const Color elevatedSurface = Color(0xFF232A37);   // Surface Container High (#232a37)
+  static const Color primaryBackground = Color(
+    0xFF0C131F,
+  ); // Canvas Base (#0c131f)
+  static const Color cardBackground = Color(
+    0xFF19202C,
+  ); // Surface Layer 1 / Container (#19202c)
+  static const Color elevatedSurface = Color(
+    0xFF232A37,
+  ); // Surface Container High (#232a37)
 
   // Calibrated Stitch Tonal Surfaces
   static const Color surfaceContainerLowest = Color(0xFF070E1A);
@@ -139,14 +146,22 @@ class AppColors {
   static const Color surfaceBright = Color(0xFF323947);
 
   // Typography and content contrast tokens
-  static const Color primaryText = Color(0xFFF1F5FA);       // Optical-grade frosty white
-  static const Color secondaryText = Color(0xFFA9B7C9);     // Low-strain mist blue-grey
-  static const Color tertiaryText = Color(0xFF5A6E85);      // Inactive / disabled / placeholder
+  static const Color primaryText = Color(
+    0xFFF1F5FA,
+  ); // Optical-grade frosty white
+  static const Color secondaryText = Color(
+    0xFFA9B7C9,
+  ); // Low-strain mist blue-grey
+  static const Color tertiaryText = Color(
+    0xFF5A6E85,
+  ); // Inactive / disabled / placeholder
   static const Color onSurface = Color(0xFFDCE2F4);
   static const Color onSurfaceVariant = Color(0xFFC0C7D0);
 
   // Structural hairline borders
-  static const Color mutedBorder = Color(0xFF34465B);       // Cold-steel hairline containment
+  static const Color mutedBorder = Color(
+    0xFF34465B,
+  ); // Cold-steel hairline containment
   static const Color outlineVariant = Color(0xFF40474F);
   static const Color outline = Color(0xFF8A919A);
 
@@ -157,21 +172,21 @@ class AppColors {
   static const Color onPrimary = Color(0xFF0C131F);
 
   // Secondary Accent: Swiss Gold (Prestige, Thresholds & Milestones)
-  static const Color accentGold = Color(0xFFFFB800);        // Vibrant Swiss Taxi Gold
+  static const Color accentGold = Color(0xFFFFB800); // Vibrant Swiss Taxi Gold
   static const Color gold = Color(0xFFFFB800);
   static const Color goldLight = Color(0xFFFFCC33);
   static const Color goldDark = Color(0xFFD99B00);
   static const Color onGold = Color(0xFF0C131F);
 
   // Tertiary Accent: Alpine Jade (Success, Pass Marks & Verification)
-  static const Color premiumGreen = Color(0xFF5CC7A0);     // Alpine Jade
+  static const Color premiumGreen = Color(0xFF5CC7A0); // Alpine Jade
   static const Color successGreen = Color(0xFF5CC7A0);
   static const Color alpineJade = Color(0xFF5CC7A0);
   static const Color jadeLight = Color(0xFF78E2BA);
   static const Color onJade = Color(0xFF003828);
 
   // Critical / Error Alert: Coral Red
-  static const Color errorRed = Color(0xFFF87171);          // Controlled coral crimson
+  static const Color errorRed = Color(0xFFF87171); // Controlled coral crimson
   static const Color coralRed = Color(0xFFF87171);
   static const Color errorContainer = Color(0xFF93000A);
 }

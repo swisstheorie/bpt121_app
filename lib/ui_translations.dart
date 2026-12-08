@@ -339,7 +339,7 @@ class UiTranslations {
     examHistory: 'Prüfungshistorie',
     profileTitle: 'Profil & Einstellungen',
     candidateTitle: 'BPT 121 Kandidat',
-    candidateSubtitle: 'Schweizer Taxiprüfung (ARV 2)',
+    candidateSubtitle: 'Schweizer Taxiprüfung (ARV 2)',
     proVersion: 'PRO / Vollversion ✨',
     freeVersion: 'Kostenlos',
     unlockFullTitle: 'BPT 121 Vollversion freischalten 🔓',
@@ -474,7 +474,7 @@ class UiTranslations {
     examHistory: 'Historique des examens',
     profileTitle: 'Profil & Paramètres',
     candidateTitle: 'Candidat BPT 121',
-    candidateSubtitle: 'Examen de taxi suisse (OTR 2)',
+    candidateSubtitle: 'Examen de taxi suisse (OTR 2)',
     proVersion: 'PRO / Version complète ✨',
     freeVersion: 'Gratuit',
     unlockFullTitle: 'Débloquer la version complète BPT 121 🔓',
@@ -506,7 +506,8 @@ class UiTranslations {
     resetProgress: 'Réinitialiser la progression',
     paywallPriceSub: 'CHF 15.00 (Unique · Accès à vie)',
     paywallFeature1Title: 'Toutes les 500 questions OTR 2',
-    paywallFeature1Sub: 'Les 500 questions de préparation du catalogue BPT 121 2027.',
+    paywallFeature1Sub:
+        'Les 500 questions de préparation du catalogue BPT 121 2027.',
     paywallFeature2Title: 'Simulation d\'examen dynamique',
     paywallFeature2Sub:
         'Examens aléatoires illimités avec un chronomètre réel de 45 minutes.',
@@ -604,7 +605,7 @@ class UiTranslations {
     examHistory: 'Cronologia esami',
     profileTitle: 'Profilo & Impostazioni',
     candidateTitle: 'Candidato BPT 121',
-    candidateSubtitle: 'Esame di taxi svizzero (OLR 2)',
+    candidateSubtitle: 'Esame di taxi svizzero (OLR 2)',
     proVersion: 'PRO / Versione completa ✨',
     freeVersion: 'Gratuito',
     unlockFullTitle: 'Sblocca la versione completa BPT 121 🔓',
@@ -636,7 +637,8 @@ class UiTranslations {
     resetProgress: 'Reimposta progresso',
     paywallPriceSub: 'CHF 15.00 (Una tantum · Accesso a vita)',
     paywallFeature1Title: 'Tutte le 500 domande OLR 2',
-    paywallFeature1Sub: 'Tutte le 500 domande di preparazione del catalogo BPT 121 2027.',
+    paywallFeature1Sub:
+        'Tutte le 500 domande di preparazione del catalogo BPT 121 2027.',
     paywallFeature2Title: 'Simulazione dinamica dell\'esame',
     paywallFeature2Sub:
         'Esami casuali illimitati con timer reale di 45 minuti.',
@@ -724,7 +726,6 @@ extension PremiumCampaignUi on UiTranslations {
   }
 }
 
-
 extension LocalizedPurchaseMessages on UiTranslations {
   String _purchaseText(String de, String fr, String it) {
     if (identical(this, UiTranslations.fr)) return fr;
@@ -756,24 +757,28 @@ extension LocalizedPurchaseMessages on UiTranslations {
     "Ripristina acquisti",
   );
 
-  String get localizedLater => _purchaseText(
-    "Später",
-    "Plus tard",
-    "Più tardi",
-  );
+  String get localizedLater =>
+      _purchaseText("Später", "Plus tard", "Più tardi");
 }
-
 
 extension LocalizedLegalTexts on UiTranslations {
   String get localizedPrivacyBody {
-    if (identical(this, UiTranslations.fr)) return "Vos progrès, résultats, favoris et listes d’erreurs sont enregistrés localement sur votre appareil.\n\nL’application ne contient aucune publicité et n’utilise aucun suivi publicitaire personnalisé.\n\nLes achats et leur restauration sont gérés par Apple App Store ou Google Play. Une connexion Internet peut être nécessaire.\n\nDes services techniques, notamment le chargement des polices, peuvent également utiliser Internet. Au démarrage, l’application peut contacter Apple ou Google Play pour vérifier la disponibilité d’une nouvelle version. Aucun progrès, résultat ou favori n’est transmis par cette vérification. Des données techniques telles que l’adresse IP peuvent être traitées lors de la connexion.\n\nMise à jour : 07.12.2026";
-    if (identical(this, UiTranslations.it)) return "I progressi, i risultati, i preferiti e gli elenchi degli errori vengono salvati localmente sul dispositivo.\n\nL’app non contiene pubblicità e non utilizza il tracciamento pubblicitario personalizzato.\n\nGli acquisti e il loro ripristino sono gestiti tramite Apple App Store o Google Play. Potrebbe essere necessaria una connessione Internet.\n\nAnche servizi tecnici come il caricamento dei caratteri possono utilizzare Internet. All’avvio, l’app può contattare Apple o Google Play per verificare la disponibilità di una nuova versione. Durante questo controllo non vengono trasmessi progressi, risultati o preferiti. La connessione può comportare il trattamento di dati tecnici come l’indirizzo IP.\n\nAggiornamento: 07.12.2026";
+    if (identical(this, UiTranslations.fr)) {
+      return "Vos progrès, résultats, favoris et listes d’erreurs sont enregistrés localement sur votre appareil.\n\nL’application ne contient aucune publicité et n’utilise aucun suivi publicitaire personnalisé.\n\nLes achats et leur restauration sont gérés par Apple App Store ou Google Play. Une connexion Internet peut être nécessaire.\n\nDes services techniques, notamment le chargement des polices, peuvent également utiliser Internet. Au démarrage, l’application peut contacter Apple ou Google Play pour vérifier la disponibilité d’une nouvelle version. Aucun progrès, résultat ou favori n’est transmis par cette vérification. Des données techniques telles que l’adresse IP peuvent être traitées lors de la connexion.\n\nMise à jour : 07.12.2026";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "I progressi, i risultati, i preferiti e gli elenchi degli errori vengono salvati localmente sul dispositivo.\n\nL’app non contiene pubblicità e non utilizza il tracciamento pubblicitario personalizzato.\n\nGli acquisti e il loro ripristino sono gestiti tramite Apple App Store o Google Play. Potrebbe essere necessaria una connessione Internet.\n\nAnche servizi tecnici come il caricamento dei caratteri possono utilizzare Internet. All’avvio, l’app può contattare Apple o Google Play per verificare la disponibilità di una nuova versione. Durante questo controllo non vengono trasmessi progressi, risultati o preferiti. La connessione può comportare il trattamento di dati tecnici come l’indirizzo IP.\n\nAggiornamento: 07.12.2026";
+    }
     return "Ihre Lernfortschritte, Prüfungsergebnisse, Favoriten und Fehlerlisten werden lokal auf Ihrem Gerät gespeichert.\n\nDie App enthält keine Werbung und verwendet kein personalisiertes Werbetracking.\n\nKäufe und deren Wiederherstellung werden über Apple App Store oder Google Play abgewickelt. Dafür kann eine Internetverbindung erforderlich sein.\n\nAuch technische Dienste wie das Laden von Schriftarten können eine Internetverbindung verwenden. Beim Start kann die App Apple oder Google Play kontaktieren, um die Verfügbarkeit einer neuen Version zu prüfen. Dabei werden keine Lernfortschritte, Prüfungsergebnisse oder Favoriten übertragen. Bei der Verbindung können technische Netzwerkdaten wie die IP-Adresse verarbeitet werden.\n\nStand: 07.12.2026";
   }
 
   String get localizedTermsBody {
-    if (identical(this, UiTranslations.fr)) return "BPT 121 Taxi Theorie est une application indépendante de préparation à l’examen théorique suisse BPT 121.\n\nLes 500 questions du catalogue 2027 sont des questions d’entraînement et non des questions officielles publiées par les autorités.\n\nL’application ne remplace ni l’examen officiel ni l’inscription auprès de l’autorité compétente. La réussite n’est pas garantie.\n\nLa version complète est débloquée par un achat intégré unique, sans abonnement. Les droits d’accès déjà acquis sont conservés.\n\nLe prix applicable est affiché par la boutique concernée.\n\nLes droits légaux des consommateurs restent inchangés.\n\nMise à jour : 07.12.2026";
-    if (identical(this, UiTranslations.it)) return "BPT 121 Taxi Theorie è un’app indipendente per la preparazione all’esame teorico svizzero BPT 121.\n\nLe 500 domande del catalogo 2027 sono domande di esercitazione e non quesiti ufficiali pubblicati dalle autorità.\n\nL’app non sostituisce l’esame ufficiale né l’iscrizione presso l’autorità competente. Il superamento dell’esame non è garantito.\n\nLa versione completa viene sbloccata con un unico acquisto in-app, senza abbonamento. I diritti di accesso già acquisiti rimangono validi.\n\nIl prezzo applicabile è indicato nello store.\n\nI diritti legali dei consumatori restano invariati.\n\nAggiornamento: 07.12.2026";
+    if (identical(this, UiTranslations.fr)) {
+      return "BPT 121 Taxi Theorie est une application indépendante de préparation à l’examen théorique suisse BPT 121.\n\nLes 500 questions du catalogue 2027 sont des questions d’entraînement et non des questions officielles publiées par les autorités.\n\nL’application ne remplace ni l’examen officiel ni l’inscription auprès de l’autorité compétente. La réussite n’est pas garantie.\n\nLa version complète est débloquée par un achat intégré unique, sans abonnement. Les droits d’accès déjà acquis sont conservés.\n\nLe prix applicable est affiché par la boutique concernée.\n\nLes droits légaux des consommateurs restent inchangés.\n\nMise à jour : 07.12.2026";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "BPT 121 Taxi Theorie è un’app indipendente per la preparazione all’esame teorico svizzero BPT 121.\n\nLe 500 domande del catalogo 2027 sono domande di esercitazione e non quesiti ufficiali pubblicati dalle autorità.\n\nL’app non sostituisce l’esame ufficiale né l’iscrizione presso l’autorità competente. Il superamento dell’esame non è garantito.\n\nLa versione completa viene sbloccata con un unico acquisto in-app, senza abbonamento. I diritti di accesso già acquisiti rimangono validi.\n\nIl prezzo applicabile è indicato nello store.\n\nI diritti legali dei consumatori restano invariati.\n\nAggiornamento: 07.12.2026";
+    }
     return "BPT 121 Taxi Theorie ist eine unabhängige Lernsoftware zur Vorbereitung auf die schweizerische BPT-121-Theorieprüfung.\n\nDie 500 Übungsfragen des Katalogs 2027 dienen der Prüfungsvorbereitung. Sie sind keine offiziell herausgegebenen Prüfungsfragen.\n\nDie App ersetzt weder die amtliche Prüfung noch die Anmeldung bei der zuständigen Behörde. Ein Prüfungserfolg wird nicht garantiert.\n\nDie Vollversion wird durch einen einmaligen In-App-Kauf freigeschaltet. Es besteht kein Abonnement. Bereits erworbene Zugangsrechte bleiben erhalten.\n\nDer verbindliche Kaufpreis wird vom jeweiligen App Store angezeigt.\n\nGesetzliche Verbraucherrechte bleiben unberührt.\n\nStand: 07.12.2026";
   }
 
@@ -794,5 +799,412 @@ extension LocalizedLegalTexts on UiTranslations {
     if (identical(this, UiTranslations.it)) return "Condizioni di utilizzo";
     return "Nutzungsbedingungen (AGB)";
   }
+}
 
+extension ReleasePurchaseMessages on UiTranslations {
+  String get releaseRestoreActive {
+    if (identical(this, UiTranslations.fr)) {
+      return "Votre version complète BPT 121 est active. Vous avez accès aux 500 questions.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "La versione completa BPT 121 è attiva. Hai accesso a tutte le 500 domande.";
+    }
+    return "Ihre BPT 121 Vollversion ist aktiv. Alle 500 Übungsfragen stehen zur Verfügung.";
+  }
+
+  String get releaseRestorePending {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucun achat confirmé pour le moment. Vérifiez votre connexion et votre compte App Store ou Google Play, puis réessayez.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun acquisto confermato al momento. Verifica la connessione e il tuo account App Store o Google Play, quindi riprova.";
+    }
+    return "Derzeit wurde kein Kauf bestätigt. Prüfen Sie Ihre Internetverbindung und Ihr App-Store- oder Google-Play-Konto und versuchen Sie es erneut.";
+  }
+
+  String get releaseStoreError {
+    if (identical(this, UiTranslations.fr)) {
+      return "Achat indisponible pour le moment. Veuillez réessayer.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Acquisto momentaneamente non disponibile. Riprova.";
+    }
+    return "Der Kauf ist derzeit nicht verfügbar. Bitte versuchen Sie es erneut.";
+  }
+}
+
+extension ReleaseExamTranslations on UiTranslations {
+  String get releaseTimerDescription {
+    if (identical(this, UiTranslations.fr)) {
+      return "Examens aléatoires illimités avec chronomètre de 45 minutes.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Esami casuali illimitati con timer di 45 minuti.";
+    }
+    return "Unbegrenzte Zufallsprüfungen mit realem 45-Minuten-Timer.";
+  }
+
+  String get releaseFullExam {
+    if (identical(this, UiTranslations.fr)) {
+      return "Simulation complète";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Simulazione completa";
+    }
+    return "Offizielle Vollprüfung";
+  }
+
+  String get releaseExamRules {
+    if (identical(this, UiTranslations.fr)) {
+      return "Règles officielles de l'examen";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Regole ufficiali dell'esame";
+    }
+    return "Offizielle Prüfungsregeln";
+  }
+
+  String get releaseThirtyQuestions {
+    if (identical(this, UiTranslations.fr)) {
+      return "30 questions (A, B, C)";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "30 domande (A, B, C)";
+    }
+    return "30 Fragen (A, B, C)";
+  }
+
+  String get releaseExamDuration {
+    if (identical(this, UiTranslations.fr)) {
+      return "45 minutes pour répondre";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "45 minuti per rispondere";
+    }
+    return "45 Minuten Prüfungszeit";
+  }
+
+  String get releaseMaximumErrors {
+    if (identical(this, UiTranslations.fr)) {
+      return "3 erreurs maximum";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Massimo 3 errori";
+    }
+    return "Max. 3 Fehler erlaubt";
+  }
+
+  String get releasePassingScore {
+    if (identical(this, UiTranslations.fr)) {
+      return "Au moins 27 bonnes réponses sur 30 sont nécessaires pour réussir (90 %).";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Per superare la prova servono almeno 27 risposte corrette su 30 (90%).";
+    }
+    return "Mindestens 27 von 30 Fragen müssen für das offizielle Bestehen richtig sein (90%).";
+  }
+
+  String get releaseSimulationReview {
+    if (identical(this, UiTranslations.fr)) {
+      return "Les solutions ne sont pas affichées pendant le test. Les réponses peuvent être vérifiées avant la remise.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Le soluzioni non vengono mostrate durante la prova. Le risposte possono essere controllate prima della consegna.";
+    }
+    return "Keine Anzeige von Lösungen während des Tests. Fragen können vor Abgabe überprüft werden.";
+  }
+
+  String get releaseNoFavorites {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucun favori enregistré";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun preferito salvato";
+    }
+    return "Keine Favoriten markiert";
+  }
+
+  String get releaseNoMistakes {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune erreur à revoir";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun errore da ripassare";
+    }
+    return "Keine offenen Fehler – Perfekt vorbereitet!";
+  }
+
+  String get releaseNoQuestions {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune question";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessuna domanda";
+    }
+    return "Keine Fragen";
+  }
+
+  String get releaseEmptySelection {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune question disponible dans cette sélection.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessuna domanda disponibile in questa selezione.";
+    }
+    return "Keine Fragen in dieser Auswahl vorhanden.";
+  }
+
+  String get releaseEmptyMistakesDescription {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune question incorrecte à revoir pour le moment. Continuez à vous entraîner.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Al momento non ci sono risposte errate da ripassare. Continua a esercitarti.";
+    }
+    return "Hervorragend! Aktuell sind keine falschen Fragen in Ihrer Fehler-Box gespeichert. Alle bisher geübten Fragen wurden fehlerfrei gelöst.";
+  }
+
+  String get releaseEmptyFavoritesDescription {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucun favori enregistré. Touchez une étoile pendant un exercice pour retrouver ici les questions importantes.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun preferito salvato. Tocca la stella durante un esercizio per ritrovare qui le domande importanti.";
+    }
+    return "Noch keine Fragen gemerkt. Tippen Sie während einer Übung oder Prüfung auf den Stern, um wichtige Fragen hier gezielt zu wiederholen.";
+  }
+
+  String get releaseTimeExpired {
+    if (identical(this, UiTranslations.fr)) {
+      return "Temps écoulé ! Le test a été remis automatiquement.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Tempo scaduto! La prova è stata consegnata automaticamente.";
+    }
+    return "Zeit abgelaufen! Die Prüfung wurde automatisch abgegeben.";
+  }
+
+  String get releaseSimulationTitle {
+    if (identical(this, UiTranslations.fr)) {
+      return "Simulation BPT 121";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Simulazione BPT 121";
+    }
+    return "BPT 121 Prüfungssimulation";
+  }
+
+  String get releaseRepeatWrong {
+    if (identical(this, UiTranslations.fr)) {
+      return "Revoir les réponses incorrectes";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Ripassare le risposte errate";
+    }
+    return "Falsche Fragen wiederholen";
+  }
+
+  String get releasePracticeExam {
+    if (identical(this, UiTranslations.fr)) {
+      return "Examen blanc BPT 121";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Esame di prova BPT 121";
+    }
+    return "BPT 121 Probeprüfung";
+  }
+
+  String get releaseQuestionOverview {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aperçu des questions";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Riepilogo delle domande";
+    }
+    return "Fragenübersicht";
+  }
+}
+
+extension ReleaseProfileTranslations on UiTranslations {
+  String get releaseResetWarning {
+    if (identical(this, UiTranslations.fr)) {
+      return "Toutes les réponses et statistiques enregistrées seront définitivement supprimées.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Tutte le risposte e le statistiche salvate verranno eliminate definitivamente.";
+    }
+    return "Alle bisher gelösten Fragen und Statistiken werden unwiderruflich gelöscht.";
+  }
+
+  String get releaseCancelAction {
+    if (identical(this, UiTranslations.fr)) {
+      return "Annuler";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Annulla";
+    }
+    return "Abbrechen";
+  }
+
+  String get releaseCloseAction {
+    if (identical(this, UiTranslations.fr)) {
+      return "Fermer";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Chiudi";
+    }
+    return "Schliessen";
+  }
+
+  String get releaseMainEmptyMistakes {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune erreur à revoir pour le moment. Continuez les exercices pour consolider vos connaissances.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun errore da ripassare al momento. Continua a esercitarti per consolidare le tue conoscenze.";
+    }
+    return "Keine offenen Fehler – Perfekt vorbereitet!\n\nAktuell sind alle geübten Fragen fehlerfrei beantwortet. Wiederholen Sie Prüfungen oder trainieren Sie Themengebiete, um Ihr Wissen weiter zu festigen.";
+  }
+
+  String get releaseMainEmptyFavorites {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucun favori enregistré. Touchez une étoile pendant un exercice pour retrouver les questions à revoir.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun preferito salvato. Tocca la stella durante un esercizio per ritrovare le domande da ripassare.";
+    }
+    return "Noch keine Favoriten gespeichert. Tippen Sie während einer Übung oder Probeprüfung auf das Stern-Symbol, um anspruchsvolle Fragen hier für gezieltes Wiederholen abzulegen.";
+  }
+
+  String get releaseOfficialExamIntro {
+    if (identical(this, UiTranslations.fr)) {
+      return "Examen théorique pour le transport professionnel de personnes selon les règles suisses OTR 2 :";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Esame teorico per il trasporto professionale di persone secondo le disposizioni svizzere OLR 2:";
+    }
+    return "Theorieprüfung für den gewerbsmässigen Personentransport nach Schweizer ARV 2 / asa Standard:";
+  }
+
+  String get releaseAuthenticityNotice {
+    if (identical(this, UiTranslations.fr)) {
+      return "Authenticité des questions :\nLes questions officielles originales ne sont généralement pas publiées par les autorités cantonales ni par les services compétents.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Autenticità delle domande:\nLe domande ufficiali originali non vengono generalmente pubblicate dalle autorità cantonali o dagli enti competenti.";
+    }
+    return "Hinweis zur Fragenauthentizität:\nDie Vereinigung der Strassenverkehrsämter (asa) sowie die kantonalen Behörden veröffentlichen die amtlichen Original-Prüfungsfragen grundsätzlich nicht.";
+  }
+}
+
+extension ReleaseFinalTranslations on UiTranslations {
+  String get releaseResetTitle {
+    if (identical(this, UiTranslations.fr)) {
+      return "Réinitialiser la progression ?";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Azzerare i progressi?";
+    }
+    return "Lernstand wirklich zurücksetzen?";
+  }
+
+  String get releaseResetAction {
+    if (identical(this, UiTranslations.fr)) {
+      return "Réinitialiser";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Azzera";
+    }
+    return "Zurücksetzen";
+  }
+
+  String get releaseResetSuccess {
+    if (identical(this, UiTranslations.fr)) {
+      return "La progression et les statistiques ont été réinitialisées.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "I progressi e le statistiche sono stati azzerati.";
+    }
+    return "Lernstand und Statistiken wurden zurückgesetzt.";
+  }
+
+  String get releaseFavoriteAdded {
+    if (identical(this, UiTranslations.fr)) {
+      return "Question ajoutée aux favoris";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Domanda aggiunta ai preferiti";
+    }
+    return "Frage zu Favoriten hinzugefügt";
+  }
+
+  String get releaseFavoriteRemoved {
+    if (identical(this, UiTranslations.fr)) {
+      return "Question retirée des favoris";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Domanda rimossa dai preferiti";
+    }
+    return "Frage aus Favoriten entfernt";
+  }
+
+  String get releasePracticeFavorites {
+    if (identical(this, UiTranslations.fr)) {
+      return "Réviser les favoris";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Ripassare i preferiti";
+    }
+    return "Favoriten üben";
+  }
+
+  String get releaseNoOpenMistakes {
+    if (identical(this, UiTranslations.fr)) {
+      return "Aucune erreur à revoir";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Nessun errore da ripassare";
+    }
+    return "Keine offenen Fehler";
+  }
+
+  String releaseWrongCount(int count) {
+    if (identical(this, UiTranslations.fr)) {
+      return "$count questions à revoir";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "$count domande da ripassare";
+    }
+    return "$count Fragen zum Wiederholen";
+  }
+
+  String releaseFavoriteCount(int count) {
+    if (identical(this, UiTranslations.fr)) {
+      return "$count questions enregistrées";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "$count domande salvate";
+    }
+    return "$count Fragen gespeichert";
+  }
+
+  String releaseRequiredScore(int requiredScore, int total) {
+    if (identical(this, UiTranslations.fr)) {
+      return "Pour réussir, il faut au moins $requiredScore bonnes réponses sur $total.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "Per superare la prova servono almeno $requiredScore risposte corrette su $total.";
+    }
+    return "Zum Bestehen sind mindestens $requiredScore von $total richtigen Antworten erforderlich.";
+  }
+
+  String releaseInsufficientPool(int available) {
+    if (identical(this, UiTranslations.fr)) {
+      return "La simulation de 30 questions en 45 minutes nécessite au moins 30 questions différentes.\n\n$available questions vérifiées sont actuellement disponibles.";
+    }
+    if (identical(this, UiTranslations.it)) {
+      return "La simulazione di 30 domande in 45 minuti richiede almeno 30 domande diverse.\n\nSono attualmente disponibili $available domande verificate.";
+    }
+    return "Für die Prüfungssimulation mit 30 Fragen und 45 Minuten sind mindestens 30 unterschiedliche Fragen erforderlich.\n\nAktuell stehen $available geprüfte Fragen zur Verfügung.";
+  }
 }

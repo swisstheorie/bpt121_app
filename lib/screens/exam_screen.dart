@@ -177,7 +177,7 @@ class _ExamScreenState extends State<ExamScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: colors.accentGold,
+                            color: colors.readableGold,
                           ),
                         ),
                       ],
@@ -226,9 +226,7 @@ class _ExamScreenState extends State<ExamScreen> {
                     });
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(
-                          ui.localizedPurchaseSuccess,
-                        ),
+                        content: Text(ui.localizedPurchaseSuccess),
                         backgroundColor: colors.successJade,
                         duration: const Duration(seconds: 3),
                       ),
@@ -238,7 +236,10 @@ class _ExamScreenState extends State<ExamScreen> {
                 icon: const Icon(Icons.check_circle_rounded, size: 20),
                 label: Text(
                   ui.unlockFullBtn,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -256,9 +257,7 @@ class _ExamScreenState extends State<ExamScreen> {
                         });
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(
-                              ui.localizedRestoreSuccess,
-                            ),
+                            content: Text(ui.localizedRestoreSuccess),
                             backgroundColor: colors.successJade,
                             duration: const Duration(seconds: 3),
                           ),
@@ -266,9 +265,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       } else if (mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(
-                              ui.localizedRestoreEmpty,
-                            ),
+                            content: Text(ui.releaseRestorePending),
                             backgroundColor: colors.accentGold,
                             duration: const Duration(seconds: 3),
                           ),
@@ -395,9 +392,7 @@ class _ExamScreenState extends State<ExamScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            newState
-                ? 'Frage zu Favoriten hinzugefügt'
-                : 'Frage aus Favoriten entfernt',
+            newState ? ui.releaseFavoriteAdded : ui.releaseFavoriteRemoved,
             style: const TextStyle(color: AppColors.primaryText),
           ),
           backgroundColor: AppColors.surfaceContainer,
@@ -673,10 +668,8 @@ class _ExamScreenState extends State<ExamScreen> {
 
       if (autoSubmitted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Zeit abgelaufen! Die Prüfung wurde automatisch abgegeben.',
-            ),
+          SnackBar(
+            content: Text(ui.releaseTimeExpired),
             backgroundColor: AppColors.coralRed,
             duration: Duration(seconds: 3),
           ),
@@ -775,15 +768,15 @@ class _ExamScreenState extends State<ExamScreen> {
       case ExamMode.simulation:
         return _questions.length >= ExamConfig.fullExamQuestionCount
             ? ui.examScreenTitle
-            : 'BPT 121 Prüfungssimulation';
+            : ui.releaseSimulationTitle;
       case ExamMode.topic:
         return 'Thementraining';
       case ExamMode.mistakes:
-        return 'Falsche Fragen wiederholen';
+        return ui.releaseRepeatWrong;
       case ExamMode.favorites:
-        return 'Favoriten üben';
+        return ui.releasePracticeFavorites;
       case ExamMode.standard:
-        return 'BPT 121 Probeprüfung';
+        return ui.releasePracticeExam;
     }
   }
 
@@ -837,7 +830,7 @@ class _ExamScreenState extends State<ExamScreen> {
                   color: colors.primaryAccent,
                   size: 22,
                 ),
-                tooltip: 'Fragenübersicht',
+                tooltip: ui.releaseQuestionOverview,
                 onPressed: _showQuestionNavigatorSheet,
               ),
 
@@ -942,7 +935,7 @@ class _ExamScreenState extends State<ExamScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Fragenübersicht',
+                          ui.releaseQuestionOverview,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -1037,19 +1030,19 @@ class _ExamScreenState extends State<ExamScreen> {
 
   Widget _buildEmptyView() {
     final colors = AppColors.of(context);
-    String title = 'Keine Fragen';
-    String message = 'Keine Fragen in dieser Auswahl vorhanden.';
+    String title = ui.releaseNoQuestions;
+    String message = ui.releaseEmptySelection;
     IconData iconData = Icons.check_circle_outline_rounded;
     Color iconColor = colors.successJade;
 
     if (widget.mode == ExamMode.mistakes) {
-      title = 'Keine offenen Fehler – Perfekt vorbereitet!';
-      message = 'Hervorragend! Aktuell sind keine falschen Fragen in Ihrer Fehler-Box gespeichert. Alle bisher geübten Fragen wurden fehlerfrei gelöst.';
+      title = ui.releaseNoMistakes;
+      message = ui.releaseEmptyMistakesDescription;
       iconData = Icons.verified_rounded;
       iconColor = colors.successJade;
     } else if (widget.mode == ExamMode.favorites) {
-      title = 'Keine Favoriten markiert';
-      message = 'Noch keine Fragen gemerkt. Tippen Sie während einer Übung oder Prüfung auf den Stern, um wichtige Fragen hier gezielt zu wiederholen.';
+      title = ui.releaseNoFavorites;
+      message = ui.releaseEmptyFavoritesDescription;
       iconData = Icons.star_outline_rounded;
       iconColor = colors.accentGold;
     }
@@ -1667,7 +1660,7 @@ class _ExamScreenState extends State<ExamScreen> {
                         : ui.resultPassSub)
                   : (total == ExamConfig.fullExamQuestionCount
                         ? ui.resultFailSub
-                        : 'Für das Bestehen sind mindestens $requiredScore von $total richtigen Antworten (%90) erforderlich.'),
+                        : ui.releaseRequiredScore(requiredScore, total)),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -1858,7 +1851,7 @@ class _ExamScreenState extends State<ExamScreen> {
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: colors.accentGold,
+                                  color: colors.readableGold,
                                 ),
                               ),
                               const SizedBox(height: 3),
@@ -2025,7 +2018,7 @@ class _ExamScreenState extends State<ExamScreen> {
                 child: Text(
                   'Zum Ergebnis',
                   style: TextStyle(
-                    color: colors.accentGold,
+                    color: colors.readableGold,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
