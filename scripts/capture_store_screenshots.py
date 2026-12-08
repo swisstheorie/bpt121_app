@@ -69,17 +69,21 @@ for kind, device in selected.items():
 
         run("xcrun", "simctl", "bootstatus", udid, "-b")
 
-        run(
-            "xcrun", "simctl", "status_bar", udid, "override",
-            "--time", "9:41",
-            "--dataNetwork", "wifi",
-            "--wifiMode", "active",
-            "--wifiBars", "3",
-            "--cellularMode", "active",
-            "--cellularBars", "4",
-            "--batteryState", "unplugged",
-            "--batteryLevel", "100"
-        )
+        try:
+            run(
+                "xcrun", "simctl", "status_bar", udid, "override",
+                "--time", "9:41",
+                "--dataNetwork", "wifi",
+                "--wifiMode", "active",
+                "--wifiBars", "3",
+                "--cellularMode", "active",
+                "--cellularBars", "4",
+                "--batteryState", "discharging",
+                "--batteryLevel", "100"
+            )
+        except sp.CalledProcessError:
+            print("STATUS_BAR_OVERRIDE_WARNING: continuing capture", flush=True)
+
 
         for language in ["de", "fr", "it"]:
 
