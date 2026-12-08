@@ -1,6 +1,6 @@
 workflows:
   ios-release:
-    name: iOS Release
+    name: BPT121 2027 - Screenshots and iOS Release
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
@@ -11,24 +11,39 @@ workflows:
           - bpt121_distribution_new_2026
         provisioning_profiles:
           - bpt121_appstore_new_2026
-      flutter: stable
+      flutter: 3.47.7
       xcode: latest
       cocoapods: default
     scripts:
-      - name: Set up code signing settings on Xcode project
-        script: |
-          xcode-project use-profiles
-      - name: Get Flutter packages
+      - name: Get Flutter dependencies
         script: |
           flutter pub get
-      - name: Build ipa for distribution
+      - name: Analyze and test
         script: |
-          flutter build ipa --release \
-            --export-options-plist=/Users/builder/export_options.plist
+          set -e
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Capture all 48 store screenshots
+        script: |
+          python3 scripts/capture_store_screenshots.py
+      - name: Prepare distribution code signing
+        script: |
+          xcode-project use-profiles
+      - name: Build production IPA
+        script: |
+          flutter build ipa --release             --target=lib/main.dart             --build-name=1.0.5             --build-number=30             --export-options-plist=/Users/builder/export_options.plist
+      - name: Validate final IPA and screenshots
+        script: |
+          python3 scripts/verify_release_ipa.py
     artifacts:
       - build/ios/ipa/*.ipa
+      - build/BPT121-2027-STORE-SCREENSHOTS-48.zip
+      - build/BPT121-2027-IOS-VALIDATION.txt
+      - build/store_screenshots/**/*.png
+      - build/store_screenshots/manifest.json
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+        submit_to_app_store: false
