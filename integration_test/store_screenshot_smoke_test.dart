@@ -112,11 +112,6 @@ void main() {
     expect(find.text(ui.learnTitle), findsOneWidget);
     await capture("02_learning");
 
-    final mistakes = find.text(ui.favorites);
-    expect(mistakes, findsWidgets);
-    await tester.ensureVisible(mistakes.first);
-    await capture("06_favorites_mistakes");
-
     final navContext = tester.element(find.byType(BottomNavigationBar));
 
     final navigator = Navigator.of(navContext);
@@ -166,6 +161,21 @@ void main() {
     await tester.ensureVisible(premium.first);
     await capture("07_premium");
 
+    final favorites = find.text(ui.favorites);
+    final mistakes = find.text(ui.wrongQuestions);
+
+    expect(favorites, findsOneWidget);
+    expect(mistakes, findsOneWidget);
+
+    await Scrollable.ensureVisible(tester.element(favorites), alignment: 0.65);
+
+    await settle();
+
+    expect(favorites.hitTestable(), findsOneWidget);
+    expect(mistakes.hitTestable(), findsOneWidget);
+
+    await capture("06_favorites_mistakes");
+
     final dark = find.text(ui.themeDark);
     expect(dark, findsOneWidget);
 
@@ -178,6 +188,21 @@ void main() {
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
 
     expect(materialApp.themeMode, ThemeMode.dark);
+
+    final scrollables = tester
+        .stateList<ScrollableState>(find.byType(Scrollable))
+        .toList();
+
+    expect(scrollables, isNotEmpty);
+
+    for (final state in scrollables) {
+      final position = state.position;
+      if (position.hasContentDimensions) {
+        position.jumpTo(position.minScrollExtent);
+      }
+    }
+
+    await settle();
 
     await capture("08_dark_mode");
   });

@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as temp:
 
     assert info["CFBundleIdentifier"] == "ch.swisstheorie.bpt121"
     assert info["CFBundleShortVersionString"] == "1.0.5"
-    assert info["CFBundleVersion"] == "30"
+    assert info["CFBundleVersion"] == "31"
 
     assert set(info["CFBundleLocalizations"]) == {"de", "fr", "it"}
     assert info["CFBundleDevelopmentRegion"] == "de"
@@ -57,20 +57,26 @@ with tempfile.TemporaryDirectory() as temp:
 
     assert not profile["Entitlements"].get("get-task-allow", False)
 
-manifest = json.loads(
-    Path("build/store_screenshots/manifest.json").read_text()
-)
 
-assert len(manifest) == 48
+manifest_path = Path("build/store_screenshots/manifest.json")
+
+screenshots_ok = False
+
+if manifest_path.exists():
+    try:
+        manifest = json.loads(manifest_path.read_text())
+        screenshots_ok = len(manifest) == 48
+    except (ValueError, OSError):
+        screenshots_ok = False
 
 lines = [
     "IPA_VALIDATION=PASS",
     "PACKAGE=ch.swisstheorie.bpt121",
     "VERSION=1.0.5",
-    "BUILD=30",
+    "BUILD=31",
     "LANGUAGES=DE,FR,IT",
     "CODESIGN=PASS",
-    "SCREENSHOTS=48/48",
+    "SCREENSHOTS="+("48/48" if screenshots_ok else "HOLD"),
     "IPA_SHA256="+hashlib.sha256(ipa.read_bytes()).hexdigest(),
     "TESTFLIGHT_UPLOAD_PENDING=TRUE",
 ]

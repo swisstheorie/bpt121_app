@@ -2000,9 +2000,10 @@ class _Bpt121HomeScreenState extends State<Bpt121HomeScreen> {
     final hasResults = _allResults.isNotEmpty;
 
     // Real Data Calculations:
-    final masteredCount = hasResults
-        ? (totalQuestions - _wrongQuestionIds.length).clamp(0, totalQuestions)
-        : 0;
+    final masteredCount = _correctQuestionIds.toSet().length.clamp(
+      0,
+      totalQuestions,
+    );
 
     final avgPercentage = hasResults
         ? (_allResults.map((r) => r.percentage).reduce((a, b) => a + b) /
